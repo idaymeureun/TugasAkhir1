@@ -1,0 +1,12 @@
+# SDWN Requirements - Adaptive Version
+# Author: Yanuardi (221344031)
+
+# Ryu SDN Framework
+ryu>=4.34
+
+# Dashboard & API
+flask>=2.3.0
+flask-cors>=4.0.0
+
+# Optional: untuk visualisasi tambahan
+plotly>=5.14.0

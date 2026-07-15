@@ -1,0 +1,6 @@
+timestamp_epoch,datetime,event_type,src_ip,severity,rate_pps,ports_scanned
+1775435294.928,2026-04-06 07:28:14,SYN_FLOOD,192.168.10.70,HIGH,198.18,
+1775435294.929,2026-04-06 07:28:14,PORT_SCAN,192.168.10.1,MEDIUM,0,89
+
+timestamp_epoch,datetime,voip_alloc_mbps,video_alloc_mbps,http_alloc_mbps,detected_bw_mbps,avg_response_ms
+1775436102.579,2026-04-06 07:41:42,30.838,1.0,1.0,30.838,1000.085

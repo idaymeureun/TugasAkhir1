@@ -1,0 +1,2747 @@
+loading app main.py
+loading app ryu.controller.ofp_handler
+instantiating app main.py of SDWNController
+======================================================================
+SDWN Controller - ADAPTIVE BANDWIDTH MODE [v2]
+Author: Yanuardi (221344031)
+Version: 1.1.0-ADAPTIVE
+======================================================================
+API routes configured:
+  GET  /                         — Dashboard UI
+  GET  /api/health               — Health check
+  GET  /api/dashboard/overview   — Overview lengkap
+  GET  /stats                    — Statistik QoS + port [FIX]
+  GET  /flows                    — Daftar flow aktif    [FIX]
+  GET  /anomaly                  — Log anomali + akurasi [FIX]
+  GET  /export/csv?type=anomaly  — Ekspor CSV log       [FIX]
+  GET  /port_stats               — Port statistics      [FIX]
+  POST /security/confirm         — Konfirmasi TP        [FIX]
+  POST /security/false_positive  — Tandai FP            [FIX]
+  POST /security/unblock         — Unblock IP           [FIX]
+ * Serving Flask app 'api.rest_api'
+ * Debug mode: off
+[31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
+ * Running on all addresses (0.0.0.0)
+ * Running on http://127.0.0.1:8000
+ * Running on http://192.168.10.70:8000
+[33mPress CTRL+C to quit[0m
+API server started: http://0.0.0.0:8000
+Dashboard API initialized on 0.0.0.0:8000
+Dashboard API initialized
+Statistics polling started
+======================================================================
+SDWN Controller ready!
+Dashboard: http://0.0.0.0:8000
+======================================================================
+instantiating app ryu.controller.ofp_handler of OFPHandler
+Statistics monitor started
+127.0.0.1 - - [11/May/2026 21:13:12] "GET /api/dashboard/overview HTTP/1.1" 200 -
+127.0.0.1 - - [11/May/2026 21:13:15] "GET /api/dashboard/overview HTTP/1.1" 200 -
+Switch connected: DPID=1
+Table-miss flow installed: DPID=1
+Register datapath: DPID=1
+======================================================================
+QoS Module Initialized - ADAPTIVE BANDWIDTH MODE [v2]
+   Congestion Threshold (proposal): 80%  [FIX]
+   Initial Bandwidth Pool : 100 Mbps
+   Minimum Adaptive Floor : 10 Mbps
+======================================================================
+Creating initial adaptive meters...
+  Meter 1 (VoIP): 30000 kbps (burst: 45000 kbps)
+  Meter 2 (Video): 45000 kbps (burst: 67500 kbps)
+  Meter 3 (HTTP): 25000 kbps (burst: 37500 kbps)
+Adaptive meters created
+Installing QoS flows...
+Management bypass flows installed (ICMP bypass removed for flood detection)
+QoS flows installed
+QoS Module initialized: DPID=1
+Infrastructure IPs (never blocked): {'192.168.1.100', '127.0.0.1', '192.168.1.1', '::1', '192.168.10.1'}
+======================================================================
+Security Module [v4 — QoS-Aware Isolation Fix]
+======================================================================
+   ICMP Flood Threshold    : 100 pkt/s
+   SYN  Flood Threshold    : 50  pkt/s
+   UDP  Flood Threshold    : 200 pkt/s
+   Port Scan Threshold     : 10 ports
+   Security Block Priority : 6000
+   QoS HTTP Priority       : 3500 (lebih tinggi → selalu lolos)
+   [FIX] QoS rule match duluan — legitimate traffic TIDAK terblok
+======================================================================
+Security Module initialized: DPID=1
+======================================================================
+ADAPTIVE QoS BANDWIDTH ADJUSTMENT [v2]
+======================================================================
+Adaptive Bandwidth Detected: 10.00 Mbps
+  VoIP=0.00M  Video=0.00M  HTTP=0.00M
+Utilisasi jaringan: 0.0% (threshold 80%)
+Traffic Deltas (bytes): {'VoIP': 0, 'Video': 0, 'HTTP': 0}
+Hold Timers           : {'VoIP': 0, 'Video': 0, 'HTTP': 0}
+Active Classes        : []
+Excess Bandwidth: 11.00 Mbps
+Response Time (compute) : 1.58 ms
+Response Time (e2e/proposal target 300-500ms): 1.58 ms
+======================================================================
+
+127.0.0.1 - - [11/May/2026 21:13:17] "GET /api/dashboard/overview HTTP/1.1" 200 -
+Switch connected: DPID=1
+Table-miss flow installed: DPID=1
+======================================================================
+ADAPTIVE QoS BANDWIDTH ADJUSTMENT [v2]
+======================================================================
+Adaptive Bandwidth Detected: 10.00 Mbps
+  VoIP=0.00M  Video=0.00M  HTTP=0.00M
+Utilisasi jaringan: 0.0% (threshold 80%)
+Traffic Deltas (bytes): {'VoIP': 0, 'Video': 0, 'HTTP': 0}
+Hold Timers           : {'VoIP': 0, 'Video': 0, 'HTTP': 0}
+Active Classes        : []
+Excess Bandwidth: 11.00 Mbps
+Response Time (compute) : 1.43 ms
+Response Time (e2e/proposal target 300-500ms): 1002.97 ms
+======================================================================
+
+127.0.0.1 - - [11/May/2026 21:13:19] "GET /api/dashboard/overview HTTP/1.1" 200 -
+======================================================================
+ADAPTIVE QoS BANDWIDTH ADJUSTMENT [v2]
+======================================================================
+Adaptive Bandwidth Detected: 10.00 Mbps
+  VoIP=0.00M  Video=0.00M  HTTP=0.00M
+Utilisasi jaringan: 0.0% (threshold 80%)
+Traffic Deltas (bytes): {'VoIP': 0, 'Video': 0, 'HTTP': 0}
+Hold Timers           : {'VoIP': 0, 'Video': 0, 'HTTP': 0}
+Active Classes        : []
+Excess Bandwidth: 11.00 Mbps
+Response Time (compute) : 1.32 ms
+Response Time (e2e/proposal target 300-500ms): 1002.85 ms
+======================================================================
+
+127.0.0.1 - - [11/May/2026 21:13:21] "GET /api/dashboard/overview HTTP/1.1" 200 -
+Unregister datapath: DPID=1
+Switch connected: DPID=1
+Table-miss flow installed: DPID=1
+Register datapath: DPID=1
+======================================================================
+QoS Module Initialized - ADAPTIVE BANDWIDTH MODE [v2]
+   Congestion Threshold (proposal): 80%  [FIX]
+   Initial Bandwidth Pool : 100 Mbps
+   Minimum Adaptive Floor : 10 Mbps
+======================================================================
+Creating initial adaptive meters...
+  Meter 1 (VoIP): 30000 kbps (burst: 45000 kbps)
+  Meter 2 (Video): 45000 kbps (burst: 67500 kbps)
+  Meter 3 (HTTP): 25000 kbps (burst: 37500 kbps)
+Adaptive meters created
+Installing QoS flows...
+Management bypass flows installed (ICMP bypass removed for flood detection)
+QoS flows installed
+QoS Module initialized: DPID=1
+Infrastructure IPs (never blocked): {'192.168.1.100', '127.0.0.1', '192.168.1.1', '::1', '192.168.10.1'}
+======================================================================
+Security Module [v4 — QoS-Aware Isolation Fix]
+======================================================================
+   ICMP Flood Threshold    : 100 pkt/s
+   SYN  Flood Threshold    : 50  pkt/s
+   UDP  Flood Threshold    : 200 pkt/s
+   Port Scan Threshold     : 10 ports
+   Security Block Priority : 6000
+   QoS HTTP Priority       : 3500 (lebih tinggi → selalu lolos)
+   [FIX] QoS rule match duluan — legitimate traffic TIDAK terblok
+======================================================================
+Security Module initialized: DPID=1
+127.0.0.1 - - [11/May/2026 21:13:23] "GET /api/dashboard/overview HTTP/1.1" 200 -
+======================================================================
+ADAPTIVE QoS BANDWIDTH ADJUSTMENT [v2]
+======================================================================
+Adaptive Bandwidth Detected: 10.00 Mbps
+  VoIP=0.00M  Video=0.00M  HTTP=0.00M
+Utilisasi jaringan: 0.0% (threshold 80%)
+Traffic Deltas (bytes): {'VoIP': 0, 'Video': 0, 'HTTP': 0}
+Hold Timers           : {'VoIP': 0, 'Video': 0, 'HTTP': 0}
+Active Classes        : []
+Excess Bandwidth: 11.00 Mbps
+Response Time (compute) : 0.82 ms
+Response Time (e2e/proposal target 300-500ms): 1002.05 ms
+======================================================================
+
+127.0.0.1 - - [11/May/2026 21:13:25] "GET /api/dashboard/overview HTTP/1.1" 200 -
+======================================================================
+ADAPTIVE QoS BANDWIDTH ADJUSTMENT [v2]
+======================================================================
+Adaptive Bandwidth Detected: 10.00 Mbps
+  VoIP=0.00M  Video=0.00M  HTTP=0.00M
+Utilisasi jaringan: 0.0% (threshold 80%)
+Traffic Deltas (bytes): {'VoIP': 0, 'Video': 0, 'HTTP': 0}
+Hold Timers           : {'VoIP': 0, 'Video': 0, 'HTTP': 0}
+Active Classes        : []
+Excess Bandwidth: 11.00 Mbps
+Response Time (compute) : 1.95 ms
+Response Time (e2e/proposal target 300-500ms): 1003.22 ms
+======================================================================
+
+127.0.0.1 - - [11/May/2026 21:13:27] "GET /api/dashboard/overview HTTP/1.1" 200 -
+======================================================================
+ADAPTIVE QoS BANDWIDTH ADJUSTMENT [v2]
+======================================================================
+Adaptive Bandwidth Detected: 10.00 Mbps
+  VoIP=0.00M  Video=0.00M  HTTP=0.00M
+Utilisasi jaringan: 0.0% (threshold 80%)
+Traffic Deltas (bytes): {'VoIP': 0, 'Video': 0, 'HTTP': 0}
+Hold Timers           : {'VoIP': 0, 'Video': 0, 'HTTP': 0}
+Active Classes        : []
+Excess Bandwidth: 11.00 Mbps
+Response Time (compute) : 0.93 ms
+Response Time (e2e/proposal target 300-500ms): 1001.92 ms
+======================================================================
+
+127.0.0.1 - - [11/May/2026 21:13:29] "GET /api/dashboard/overview HTTP/1.1" 200 -
+======================================================================
+ADAPTIVE QoS BANDWIDTH ADJUSTMENT [v2]
+======================================================================
+Adaptive Bandwidth Detected: 10.00 Mbps
+  VoIP=0.00M  Video=0.00M  HTTP=0.00M
+Utilisasi jaringan: 0.0% (threshold 80%)
+Traffic Deltas (bytes): {'VoIP': 0, 'Video': 0, 'HTTP': 0}
+Hold Timers           : {'VoIP': 0, 'Video': 0, 'HTTP': 0}
+Active Classes        : []
+Excess Bandwidth: 11.00 Mbps
+Response Time (compute) : 1.03 ms
+Response Time (e2e/proposal target 300-500ms): 1001.81 ms
+======================================================================
+
+127.0.0.1 - - [11/May/2026 21:13:31] "GET /api/dashboard/overview HTTP/1.1" 200 -
+======================================================================
+ADAPTIVE QoS BANDWIDTH ADJUSTMENT [v2]
+======================================================================
+Adaptive Bandwidth Detected: 10.00 Mbps
+  VoIP=0.00M  Video=0.00M  HTTP=0.00M
+Utilisasi jaringan: 0.0% (threshold 80%)
+Traffic Deltas (bytes): {'VoIP': 0, 'Video': 0, 'HTTP': 0}
+Hold Timers           : {'VoIP': 0, 'Video': 0, 'HTTP': 0}
+Active Classes        : []
+Excess Bandwidth: 11.00 Mbps
+Response Time (compute) : 0.90 ms
+Response Time (e2e/proposal target 300-500ms): 1001.21 ms
+======================================================================
+
+127.0.0.1 - - [11/May/2026 21:13:33] "GET /api/dashboard/overview HTTP/1.1" 200 -
+======================================================================
+ADAPTIVE QoS BANDWIDTH ADJUSTMENT [v2]
+======================================================================
+Adaptive Bandwidth Detected: 10.00 Mbps
+  VoIP=0.00M  Video=0.00M  HTTP=0.00M
+Utilisasi jaringan: 0.0% (threshold 80%)
+Traffic Deltas (bytes): {'VoIP': 0, 'Video': 0, 'HTTP': 0}
+Hold Timers           : {'VoIP': 0, 'Video': 0, 'HTTP': 0}
+Active Classes        : []
+Excess Bandwidth: 11.00 Mbps
+Response Time (compute) : 1.10 ms
+Response Time (e2e/proposal target 300-500ms): 1002.23 ms
+======================================================================
+
+127.0.0.1 - - [11/May/2026 21:13:35] "GET /api/dashboard/overview HTTP/1.1" 200 -
+======================================================================
+ADAPTIVE QoS BANDWIDTH ADJUSTMENT [v2]
+======================================================================
+Adaptive Bandwidth Detected: 10.00 Mbps
+  VoIP=0.00M  Video=0.00M  HTTP=0.00M
+Utilisasi jaringan: 0.0% (threshold 80%)
+Traffic Deltas (bytes): {'VoIP': 0, 'Video': 0, 'HTTP': 148}
+Hold Timers           : {'VoIP': 0, 'Video': 0, 'HTTP': 0}
+Active Classes        : []
+Excess Bandwidth: 11.00 Mbps
+Response Time (compute) : 0.96 ms
+Response Time (e2e/proposal target 300-500ms): 1001.92 ms
+======================================================================
+
+127.0.0.1 - - [11/May/2026 21:13:37] "GET /api/dashboard/overview HTTP/1.1" 200 -
+======================================================================
+ADAPTIVE QoS BANDWIDTH ADJUSTMENT [v2]
+======================================================================
+Adaptive Bandwidth Detected: 10.00 Mbps
+  VoIP=0.00M  Video=0.00M  HTTP=0.00M
+Utilisasi jaringan: 0.0% (threshold 80%)
+Traffic Deltas (bytes): {'VoIP': 0, 'Video': 0, 'HTTP': 148}
+Hold Timers           : {'VoIP': 0, 'Video': 0, 'HTTP': 0}
+Active Classes        : []
+Excess Bandwidth: 11.00 Mbps
+Response Time (compute) : 1.40 ms
+Response Time (e2e/proposal target 300-500ms): 1002.90 ms
+======================================================================
+
+127.0.0.1 - - [11/May/2026 21:13:39] "GET /api/dashboard/overview HTTP/1.1" 200 -
+======================================================================
+ADAPTIVE QoS BANDWIDTH ADJUSTMENT [v2]
+======================================================================
+Adaptive Bandwidth Detected: 10.00 Mbps
+  VoIP=0.00M  Video=0.00M  HTTP=0.00M
+Utilisasi jaringan: 0.0% (threshold 80%)
+Traffic Deltas (bytes): {'VoIP': 0, 'Video': 0, 'HTTP': 74}
+Hold Timers           : {'VoIP': 0, 'Video': 0, 'HTTP': 0}
+Active Classes        : []
+Excess Bandwidth: 11.00 Mbps
+Response Time (compute) : 1.34 ms
+Response Time (e2e/proposal target 300-500ms): 1002.31 ms
+======================================================================
+
+127.0.0.1 - - [11/May/2026 21:13:41] "GET /api/dashboard/overview HTTP/1.1" 200 -
+======================================================================
+ADAPTIVE QoS BANDWIDTH ADJUSTMENT [v2]
+======================================================================
+Adaptive Bandwidth Detected: 10.00 Mbps
+  VoIP=0.00M  Video=0.00M  HTTP=0.00M
+Utilisasi jaringan: 0.0% (threshold 80%)
+Traffic Deltas (bytes): {'VoIP': 0, 'Video': 0, 'HTTP': 148}
+Hold Timers           : {'VoIP': 0, 'Video': 0, 'HTTP': 0}
+Active Classes        : []
+Excess Bandwidth: 11.00 Mbps
+Response Time (compute) : 1.65 ms
+Response Time (e2e/proposal target 300-500ms): 1002.70 ms
+======================================================================
+
+127.0.0.1 - - [11/May/2026 21:13:43] "GET /api/dashboard/overview HTTP/1.1" 200 -
+======================================================================
+ADAPTIVE QoS BANDWIDTH ADJUSTMENT [v2]
+======================================================================
+Adaptive Bandwidth Detected: 10.00 Mbps
+  VoIP=0.00M  Video=0.00M  HTTP=0.00M
+Utilisasi jaringan: 0.0% (threshold 80%)
+Traffic Deltas (bytes): {'VoIP': 0, 'Video': 0, 'HTTP': 0}
+Hold Timers           : {'VoIP': 0, 'Video': 0, 'HTTP': 0}
+Active Classes        : []
+Excess Bandwidth: 11.00 Mbps
+Response Time (compute) : 1.57 ms
+Response Time (e2e/proposal target 300-500ms): 1002.85 ms
+======================================================================
+
+127.0.0.1 - - [11/May/2026 21:13:45] "GET /api/dashboard/overview HTTP/1.1" 200 -
+======================================================================
+ADAPTIVE QoS BANDWIDTH ADJUSTMENT [v2]
+======================================================================
+Adaptive Bandwidth Detected: 10.00 Mbps
+  VoIP=0.00M  Video=0.00M  HTTP=0.00M
+Utilisasi jaringan: 0.0% (threshold 80%)
+Traffic Deltas (bytes): {'VoIP': 0, 'Video': 0, 'HTTP': 74}
+Hold Timers           : {'VoIP': 0, 'Video': 0, 'HTTP': 0}
+Active Classes        : []
+Excess Bandwidth: 11.00 Mbps
+Response Time (compute) : 1.35 ms
+Response Time (e2e/proposal target 300-500ms): 1002.77 ms
+======================================================================
+
+127.0.0.1 - - [11/May/2026 21:13:47] "GET /api/dashboard/overview HTTP/1.1" 200 -
+======================================================================
+ADAPTIVE QoS BANDWIDTH ADJUSTMENT [v2]
+======================================================================
+Adaptive Bandwidth Detected: 10.00 Mbps
+  VoIP=0.00M  Video=0.00M  HTTP=0.00M
+Utilisasi jaringan: 0.0% (threshold 80%)
+Traffic Deltas (bytes): {'VoIP': 0, 'Video': 0, 'HTTP': 0}
+Hold Timers           : {'VoIP': 0, 'Video': 0, 'HTTP': 0}
+Active Classes        : []
+Excess Bandwidth: 11.00 Mbps
+Response Time (compute) : 1.64 ms
+Response Time (e2e/proposal target 300-500ms): 1003.14 ms
+======================================================================
+
+127.0.0.1 - - [11/May/2026 21:13:49] "GET /api/dashboard/overview HTTP/1.1" 200 -
+======================================================================
+ADAPTIVE QoS BANDWIDTH ADJUSTMENT [v2]
+======================================================================
+Adaptive Bandwidth Detected: 10.00 Mbps
+  VoIP=0.00M  Video=0.00M  HTTP=0.00M
+Utilisasi jaringan: 0.0% (threshold 80%)
+Traffic Deltas (bytes): {'VoIP': 0, 'Video': 0, 'HTTP': 74}
+Hold Timers           : {'VoIP': 0, 'Video': 0, 'HTTP': 0}
+Active Classes        : []
+Excess Bandwidth: 11.00 Mbps
+Response Time (compute) : 2.19 ms
+Response Time (e2e/proposal target 300-500ms): 1003.79 ms
+======================================================================
+
+127.0.0.1 - - [11/May/2026 21:13:51] "GET /api/dashboard/overview HTTP/1.1" 200 -
+======================================================================
+ADAPTIVE QoS BANDWIDTH ADJUSTMENT [v2]
+======================================================================
+Adaptive Bandwidth Detected: 10.00 Mbps
+  VoIP=0.00M  Video=0.00M  HTTP=0.00M
+Utilisasi jaringan: 0.0% (threshold 80%)
+Traffic Deltas (bytes): {'VoIP': 0, 'Video': 0, 'HTTP': 0}
+Hold Timers           : {'VoIP': 0, 'Video': 0, 'HTTP': 0}
+Active Classes        : []
+Excess Bandwidth: 11.00 Mbps
+Response Time (compute) : 1.95 ms
+Response Time (e2e/proposal target 300-500ms): 1004.07 ms
+======================================================================
+
+127.0.0.1 - - [11/May/2026 21:13:53] "GET /api/dashboard/overview HTTP/1.1" 200 -
+======================================================================
+ADAPTIVE QoS BANDWIDTH ADJUSTMENT [v2]
+======================================================================
+Adaptive Bandwidth Detected: 10.00 Mbps
+  VoIP=0.00M  Video=0.00M  HTTP=0.00M
+Utilisasi jaringan: 0.0% (threshold 80%)
+Traffic Deltas (bytes): {'VoIP': 0, 'Video': 0, 'HTTP': 74}
+Hold Timers           : {'VoIP': 0, 'Video': 0, 'HTTP': 0}
+Active Classes        : []
+Excess Bandwidth: 11.00 Mbps
+Response Time (compute) : 0.57 ms
+Response Time (e2e/proposal target 300-500ms): 1001.92 ms
+======================================================================
+
+[DETECT] ICMP Flood: 192.168.10.70 @ 299.1 pkt/s
+[DETECT] ICMP Flood: 192.168.10.1 @ 199.7 pkt/s
+  → DROP ALL IPv4 from 192.168.10.70 (priority=6000)
+  → ARP/DHCP bypass (priority 65535/65534) tetap aktif → WiFi tetap konek
+[BLOCK] 192.168.10.70 / ICMP_FLOOD — priority 6000
+[Infra] Skip block 192.168.10.1 (ICMP_FLOOD) — infrastructure IP
+Mitigation Time: 0.26 ms
+127.0.0.1 - - [11/May/2026 21:13:55] "GET /api/dashboard/overview HTTP/1.1" 200 -
+======================================================================
+ADAPTIVE QoS BANDWIDTH ADJUSTMENT [v2]
+======================================================================
+Adaptive Bandwidth Detected: 10.00 Mbps
+  VoIP=0.00M  Video=0.00M  HTTP=0.00M
+Utilisasi jaringan: 0.0% (threshold 80%)
+Traffic Deltas (bytes): {'VoIP': 0, 'Video': 0, 'HTTP': 0}
+Hold Timers           : {'VoIP': 0, 'Video': 0, 'HTTP': 0}
+Active Classes        : []
+Excess Bandwidth: 11.00 Mbps
+Response Time (compute) : 1.27 ms
+Response Time (e2e/proposal target 300-500ms): 1002.14 ms
+======================================================================
+
+[DETECT] ICMP Flood: 192.168.10.1 @ 199.6 pkt/s
+[Infra] Skip block 192.168.10.1 (ICMP_FLOOD) — infrastructure IP
+Mitigation Time: 0.06 ms
+127.0.0.1 - - [11/May/2026 21:13:57] "GET /api/dashboard/overview HTTP/1.1" 200 -
+======================================================================
+ADAPTIVE QoS BANDWIDTH ADJUSTMENT [v2]
+======================================================================
+Adaptive Bandwidth Detected: 10.00 Mbps
+  VoIP=0.00M  Video=0.00M  HTTP=0.00M
+Utilisasi jaringan: 0.0% (threshold 80%)
+Traffic Deltas (bytes): {'VoIP': 0, 'Video': 0, 'HTTP': 0}
+Hold Timers           : {'VoIP': 0, 'Video': 0, 'HTTP': 0}
+Active Classes        : []
+Excess Bandwidth: 11.00 Mbps
+Response Time (compute) : 1.84 ms
+Response Time (e2e/proposal target 300-500ms): 1002.76 ms
+======================================================================
+
+127.0.0.1 - - [11/May/2026 21:13:59] "GET /api/dashboard/overview HTTP/1.1" 200 -
+======================================================================
+ADAPTIVE QoS BANDWIDTH ADJUSTMENT [v2]
+======================================================================
+Adaptive Bandwidth Detected: 10.00 Mbps
+  VoIP=0.00M  Video=0.00M  HTTP=0.00M
+Utilisasi jaringan: 0.0% (threshold 80%)
+Traffic Deltas (bytes): {'VoIP': 0, 'Video': 0, 'HTTP': 0}
+Hold Timers           : {'VoIP': 0, 'Video': 0, 'HTTP': 0}
+Active Classes        : []
+Excess Bandwidth: 11.00 Mbps
+Response Time (compute) : 1.43 ms
+Response Time (e2e/proposal target 300-500ms): 1002.61 ms
+======================================================================
+
+127.0.0.1 - - [11/May/2026 21:14:01] "GET /api/dashboard/overview HTTP/1.1" 200 -
+======================================================================
+ADAPTIVE QoS BANDWIDTH ADJUSTMENT [v2]
+======================================================================
+Adaptive Bandwidth Detected: 10.00 Mbps
+  VoIP=0.00M  Video=0.00M  HTTP=0.00M
+Utilisasi jaringan: 0.0% (threshold 80%)
+Traffic Deltas (bytes): {'VoIP': 0, 'Video': 0, 'HTTP': 0}
+Hold Timers           : {'VoIP': 0, 'Video': 0, 'HTTP': 0}
+Active Classes        : []
+Excess Bandwidth: 11.00 Mbps
+Response Time (compute) : 1.37 ms
+Response Time (e2e/proposal target 300-500ms): 1001.96 ms
+======================================================================
+
+127.0.0.1 - - [11/May/2026 21:14:03] "GET /api/dashboard/overview HTTP/1.1" 200 -
+======================================================================
+ADAPTIVE QoS BANDWIDTH ADJUSTMENT [v2]
+======================================================================
+Adaptive Bandwidth Detected: 10.00 Mbps
+  VoIP=0.00M  Video=0.00M  HTTP=0.00M
+Utilisasi jaringan: 0.0% (threshold 80%)
+Traffic Deltas (bytes): {'VoIP': 0, 'Video': 0, 'HTTP': 0}
+Hold Timers           : {'VoIP': 0, 'Video': 0, 'HTTP': 0}
+Active Classes        : []
+Excess Bandwidth: 11.00 Mbps
+Response Time (compute) : 0.39 ms
+Response Time (e2e/proposal target 300-500ms): 1001.85 ms
+======================================================================
+
+127.0.0.1 - - [11/May/2026 21:14:05] "GET /api/dashboard/overview HTTP/1.1" 200 -
+======================================================================
+ADAPTIVE QoS BANDWIDTH ADJUSTMENT [v2]
+======================================================================
+Adaptive Bandwidth Detected: 10.00 Mbps
+  VoIP=0.00M  Video=0.00M  HTTP=0.00M
+Utilisasi jaringan: 0.0% (threshold 80%)
+Traffic Deltas (bytes): {'VoIP': 0, 'Video': 0, 'HTTP': 0}
+Hold Timers           : {'VoIP': 0, 'Video': 0, 'HTTP': 0}
+Active Classes        : []
+Excess Bandwidth: 11.00 Mbps
+Response Time (compute) : 1.36 ms
+Response Time (e2e/proposal target 300-500ms): 1002.29 ms
+======================================================================
+
+127.0.0.1 - - [11/May/2026 21:14:08] "GET /api/dashboard/overview HTTP/1.1" 200 -
+======================================================================
+ADAPTIVE QoS BANDWIDTH ADJUSTMENT [v2]
+======================================================================
+Adaptive Bandwidth Detected: 10.00 Mbps
+  VoIP=0.00M  Video=0.00M  HTTP=0.00M
+Utilisasi jaringan: 0.0% (threshold 80%)
+Traffic Deltas (bytes): {'VoIP': 0, 'Video': 0, 'HTTP': 0}
+Hold Timers           : {'VoIP': 0, 'Video': 0, 'HTTP': 0}
+Active Classes        : []
+Excess Bandwidth: 11.00 Mbps
+Response Time (compute) : 1.38 ms
+Response Time (e2e/proposal target 300-500ms): 1002.81 ms
+======================================================================
+
+127.0.0.1 - - [11/May/2026 21:14:10] "GET /api/dashboard/overview HTTP/1.1" 200 -
+======================================================================
+ADAPTIVE QoS BANDWIDTH ADJUSTMENT [v2]
+======================================================================
+Adaptive Bandwidth Detected: 10.00 Mbps
+  VoIP=0.00M  Video=0.00M  HTTP=0.00M
+Utilisasi jaringan: 0.0% (threshold 80%)
+Traffic Deltas (bytes): {'VoIP': 0, 'Video': 0, 'HTTP': 0}
+Hold Timers           : {'VoIP': 0, 'Video': 0, 'HTTP': 0}
+Active Classes        : []
+Excess Bandwidth: 11.00 Mbps
+Response Time (compute) : 1.28 ms
+Response Time (e2e/proposal target 300-500ms): 1002.40 ms
+======================================================================
+
+127.0.0.1 - - [11/May/2026 21:14:12] "GET /api/dashboard/overview HTTP/1.1" 200 -
+======================================================================
+ADAPTIVE QoS BANDWIDTH ADJUSTMENT [v2]
+======================================================================
+Adaptive Bandwidth Detected: 10.00 Mbps
+  VoIP=0.00M  Video=0.00M  HTTP=0.00M
+Utilisasi jaringan: 0.0% (threshold 80%)
+Traffic Deltas (bytes): {'VoIP': 0, 'Video': 0, 'HTTP': 0}
+Hold Timers           : {'VoIP': 0, 'Video': 0, 'HTTP': 0}
+Active Classes        : []
+Excess Bandwidth: 11.00 Mbps
+Response Time (compute) : 1.34 ms
+Response Time (e2e/proposal target 300-500ms): 1002.29 ms
+======================================================================
+
+127.0.0.1 - - [11/May/2026 21:14:14] "GET /api/dashboard/overview HTTP/1.1" 200 -
+======================================================================
+ADAPTIVE QoS BANDWIDTH ADJUSTMENT [v2]
+======================================================================
+Adaptive Bandwidth Detected: 10.00 Mbps
+  VoIP=0.00M  Video=0.00M  HTTP=0.00M
+Utilisasi jaringan: 0.0% (threshold 80%)
+Traffic Deltas (bytes): {'VoIP': 0, 'Video': 0, 'HTTP': 0}
+Hold Timers           : {'VoIP': 0, 'Video': 0, 'HTTP': 0}
+Active Classes        : []
+Excess Bandwidth: 11.00 Mbps
+Response Time (compute) : 1.39 ms
+Response Time (e2e/proposal target 300-500ms): 1002.55 ms
+======================================================================
+
+127.0.0.1 - - [11/May/2026 21:14:16] "GET /api/dashboard/overview HTTP/1.1" 200 -
+======================================================================
+ADAPTIVE QoS BANDWIDTH ADJUSTMENT [v2]
+======================================================================
+Adaptive Bandwidth Detected: 10.00 Mbps
+  VoIP=0.00M  Video=0.00M  HTTP=0.00M
+Utilisasi jaringan: 0.0% (threshold 80%)
+Traffic Deltas (bytes): {'VoIP': 0, 'Video': 0, 'HTTP': 148}
+Hold Timers           : {'VoIP': 0, 'Video': 0, 'HTTP': 0}
+Active Classes        : []
+Excess Bandwidth: 11.00 Mbps
+Response Time (compute) : 0.42 ms
+Response Time (e2e/proposal target 300-500ms): 1001.26 ms
+======================================================================
+
+======================================================================
+ADAPTIVE QoS BANDWIDTH ADJUSTMENT [v2]
+======================================================================
+Adaptive Bandwidth Detected: 10.00 Mbps
+  VoIP=0.00M  Video=0.00M  HTTP=0.00M
+Utilisasi jaringan: 0.0% (threshold 80%)
+Traffic Deltas (bytes): {'VoIP': 0, 'Video': 0, 'HTTP': 74}
+Hold Timers           : {'VoIP': 0, 'Video': 0, 'HTTP': 0}
+Active Classes        : []
+Excess Bandwidth: 11.00 Mbps
+Response Time (compute) : 2.26 ms
+Response Time (e2e/proposal target 300-500ms): 1003.51 ms
+======================================================================
+
+127.0.0.1 - - [11/May/2026 21:14:18] "GET /api/dashboard/overview HTTP/1.1" 200 -
+======================================================================
+ADAPTIVE QoS BANDWIDTH ADJUSTMENT [v2]
+======================================================================
+Adaptive Bandwidth Detected: 10.00 Mbps
+  VoIP=0.00M  Video=0.00M  HTTP=0.00M
+Utilisasi jaringan: 0.0% (threshold 80%)
+Traffic Deltas (bytes): {'VoIP': 0, 'Video': 0, 'HTTP': 0}
+Hold Timers           : {'VoIP': 0, 'Video': 0, 'HTTP': 0}
+Active Classes        : []
+Excess Bandwidth: 11.00 Mbps
+Response Time (compute) : 1.70 ms
+Response Time (e2e/proposal target 300-500ms): 1002.72 ms
+======================================================================
+
+127.0.0.1 - - [11/May/2026 21:14:20] "GET /api/dashboard/overview HTTP/1.1" 200 -
+======================================================================
+ADAPTIVE QoS BANDWIDTH ADJUSTMENT [v2]
+======================================================================
+Adaptive Bandwidth Detected: 10.00 Mbps
+  VoIP=0.00M  Video=0.00M  HTTP=0.00M
+Utilisasi jaringan: 0.0% (threshold 80%)
+Traffic Deltas (bytes): {'VoIP': 0, 'Video': 0, 'HTTP': 74}
+Hold Timers           : {'VoIP': 0, 'Video': 0, 'HTTP': 0}
+Active Classes        : []
+Excess Bandwidth: 11.00 Mbps
+Response Time (compute) : 1.62 ms
+Response Time (e2e/proposal target 300-500ms): 1002.92 ms
+======================================================================
+
+127.0.0.1 - - [11/May/2026 21:14:22] "GET /api/dashboard/overview HTTP/1.1" 200 -
+======================================================================
+ADAPTIVE QoS BANDWIDTH ADJUSTMENT [v2]
+======================================================================
+Adaptive Bandwidth Detected: 10.00 Mbps
+  VoIP=0.00M  Video=0.00M  HTTP=0.00M
+Utilisasi jaringan: 0.0% (threshold 80%)
+Traffic Deltas (bytes): {'VoIP': 0, 'Video': 0, 'HTTP': 0}
+Hold Timers           : {'VoIP': 0, 'Video': 0, 'HTTP': 0}
+Active Classes        : []
+Excess Bandwidth: 11.00 Mbps
+Response Time (compute) : 1.27 ms
+Response Time (e2e/proposal target 300-500ms): 1002.77 ms
+======================================================================
+
+127.0.0.1 - - [11/May/2026 21:14:24] "GET /api/dashboard/overview HTTP/1.1" 200 -
+======================================================================
+ADAPTIVE QoS BANDWIDTH ADJUSTMENT [v2]
+======================================================================
+Adaptive Bandwidth Detected: 10.00 Mbps
+  VoIP=0.00M  Video=0.00M  HTTP=0.00M
+Utilisasi jaringan: 0.0% (threshold 80%)
+Traffic Deltas (bytes): {'VoIP': 0, 'Video': 0, 'HTTP': 0}
+Hold Timers           : {'VoIP': 0, 'Video': 0, 'HTTP': 0}
+Active Classes        : []
+Excess Bandwidth: 11.00 Mbps
+Response Time (compute) : 1.26 ms
+Response Time (e2e/proposal target 300-500ms): 1002.38 ms
+======================================================================
+
+127.0.0.1 - - [11/May/2026 21:14:26] "GET /api/dashboard/overview HTTP/1.1" 200 -
+======================================================================
+ADAPTIVE QoS BANDWIDTH ADJUSTMENT [v2]
+======================================================================
+Adaptive Bandwidth Detected: 10.00 Mbps
+  VoIP=0.00M  Video=0.00M  HTTP=0.00M
+Utilisasi jaringan: 0.0% (threshold 80%)
+Traffic Deltas (bytes): {'VoIP': 0, 'Video': 0, 'HTTP': 0}
+Hold Timers           : {'VoIP': 0, 'Video': 0, 'HTTP': 0}
+Active Classes        : []
+Excess Bandwidth: 11.00 Mbps
+Response Time (compute) : 0.37 ms
+Response Time (e2e/proposal target 300-500ms): 1000.83 ms
+======================================================================
+
+127.0.0.1 - - [11/May/2026 21:14:28] "GET /api/dashboard/overview HTTP/1.1" 200 -
+======================================================================
+ADAPTIVE QoS BANDWIDTH ADJUSTMENT [v2]
+======================================================================
+Adaptive Bandwidth Detected: 10.00 Mbps
+  VoIP=0.00M  Video=0.00M  HTTP=0.00M
+Utilisasi jaringan: 0.0% (threshold 80%)
+Traffic Deltas (bytes): {'VoIP': 0, 'Video': 0, 'HTTP': 74}
+Hold Timers           : {'VoIP': 0, 'Video': 0, 'HTTP': 0}
+Active Classes        : []
+Excess Bandwidth: 11.00 Mbps
+Response Time (compute) : 1.80 ms
+Response Time (e2e/proposal target 300-500ms): 1003.48 ms
+======================================================================
+
+127.0.0.1 - - [11/May/2026 21:14:30] "GET /api/dashboard/overview HTTP/1.1" 200 -
+======================================================================
+ADAPTIVE QoS BANDWIDTH ADJUSTMENT [v2]
+======================================================================
+Adaptive Bandwidth Detected: 10.00 Mbps
+  VoIP=0.00M  Video=0.00M  HTTP=0.00M
+Utilisasi jaringan: 0.0% (threshold 80%)
+Traffic Deltas (bytes): {'VoIP': 0, 'Video': 0, 'HTTP': 0}
+Hold Timers           : {'VoIP': 0, 'Video': 0, 'HTTP': 0}
+Active Classes        : []
+Excess Bandwidth: 11.00 Mbps
+Response Time (compute) : 1.81 ms
+Response Time (e2e/proposal target 300-500ms): 1003.53 ms
+======================================================================
+
+127.0.0.1 - - [11/May/2026 21:14:32] "GET /api/dashboard/overview HTTP/1.1" 200 -
+======================================================================
+ADAPTIVE QoS BANDWIDTH ADJUSTMENT [v2]
+======================================================================
+Adaptive Bandwidth Detected: 10.00 Mbps
+  VoIP=0.00M  Video=0.00M  HTTP=0.00M
+Utilisasi jaringan: 0.0% (threshold 80%)
+Traffic Deltas (bytes): {'VoIP': 0, 'Video': 0, 'HTTP': 0}
+Hold Timers           : {'VoIP': 0, 'Video': 0, 'HTTP': 0}
+Active Classes        : []
+Excess Bandwidth: 11.00 Mbps
+Response Time (compute) : 1.49 ms
+Response Time (e2e/proposal target 300-500ms): 1002.45 ms
+======================================================================
+
+127.0.0.1 - - [11/May/2026 21:14:34] "GET /api/dashboard/overview HTTP/1.1" 200 -
+======================================================================
+ADAPTIVE QoS BANDWIDTH ADJUSTMENT [v2]
+======================================================================
+Adaptive Bandwidth Detected: 10.00 Mbps
+  VoIP=0.00M  Video=0.00M  HTTP=0.00M
+Utilisasi jaringan: 0.0% (threshold 80%)
+Traffic Deltas (bytes): {'VoIP': 0, 'Video': 0, 'HTTP': 0}
+Hold Timers           : {'VoIP': 0, 'Video': 0, 'HTTP': 0}
+Active Classes        : []
+Excess Bandwidth: 11.00 Mbps
+Response Time (compute) : 1.66 ms
+Response Time (e2e/proposal target 300-500ms): 1003.27 ms
+======================================================================
+
+127.0.0.1 - - [11/May/2026 21:14:36] "GET /api/dashboard/overview HTTP/1.1" 200 -
+======================================================================
+ADAPTIVE QoS BANDWIDTH ADJUSTMENT [v2]
+======================================================================
+Adaptive Bandwidth Detected: 10.00 Mbps
+  VoIP=0.00M  Video=0.00M  HTTP=0.00M
+Utilisasi jaringan: 0.0% (threshold 80%)
+Traffic Deltas (bytes): {'VoIP': 0, 'Video': 0, 'HTTP': 0}
+Hold Timers           : {'VoIP': 0, 'Video': 0, 'HTTP': 0}
+Active Classes        : []
+Excess Bandwidth: 11.00 Mbps
+Response Time (compute) : 1.36 ms
+Response Time (e2e/proposal target 300-500ms): 1002.56 ms
+======================================================================
+
+127.0.0.1 - - [11/May/2026 21:14:38] "GET /api/dashboard/overview HTTP/1.1" 200 -
+======================================================================
+ADAPTIVE QoS BANDWIDTH ADJUSTMENT [v2]
+======================================================================
+Adaptive Bandwidth Detected: 10.00 Mbps
+  VoIP=0.00M  Video=0.00M  HTTP=0.00M
+Utilisasi jaringan: 0.0% (threshold 80%)
+Traffic Deltas (bytes): {'VoIP': 0, 'Video': 0, 'HTTP': 0}
+Hold Timers           : {'VoIP': 0, 'Video': 0, 'HTTP': 0}
+Active Classes        : []
+Excess Bandwidth: 11.00 Mbps
+Response Time (compute) : 1.78 ms
+Response Time (e2e/proposal target 300-500ms): 1002.87 ms
+======================================================================
+
+127.0.0.1 - - [11/May/2026 21:14:40] "GET /api/dashboard/overview HTTP/1.1" 200 -
+======================================================================
+ADAPTIVE QoS BANDWIDTH ADJUSTMENT [v2]
+======================================================================
+Adaptive Bandwidth Detected: 10.00 Mbps
+  VoIP=0.00M  Video=0.00M  HTTP=0.00M
+Utilisasi jaringan: 0.0% (threshold 80%)
+Traffic Deltas (bytes): {'VoIP': 0, 'Video': 0, 'HTTP': 0}
+Hold Timers           : {'VoIP': 0, 'Video': 0, 'HTTP': 0}
+Active Classes        : []
+Excess Bandwidth: 11.00 Mbps
+Response Time (compute) : 1.43 ms
+Response Time (e2e/proposal target 300-500ms): 1002.49 ms
+======================================================================
+
+127.0.0.1 - - [11/May/2026 21:14:42] "GET /api/dashboard/overview HTTP/1.1" 200 -
+======================================================================
+ADAPTIVE QoS BANDWIDTH ADJUSTMENT [v2]
+======================================================================
+Adaptive Bandwidth Detected: 10.00 Mbps
+  VoIP=0.00M  Video=0.00M  HTTP=0.00M
+Utilisasi jaringan: 0.0% (threshold 80%)
+Traffic Deltas (bytes): {'VoIP': 0, 'Video': 0, 'HTTP': 0}
+Hold Timers           : {'VoIP': 0, 'Video': 0, 'HTTP': 0}
+Active Classes        : []
+Excess Bandwidth: 11.00 Mbps
+Response Time (compute) : 1.40 ms
+Response Time (e2e/proposal target 300-500ms): 1002.17 ms
+======================================================================
+
+127.0.0.1 - - [11/May/2026 21:14:44] "GET /api/dashboard/overview HTTP/1.1" 200 -
+======================================================================
+ADAPTIVE QoS BANDWIDTH ADJUSTMENT [v2]
+======================================================================
+Adaptive Bandwidth Detected: 10.00 Mbps
+  VoIP=0.00M  Video=0.00M  HTTP=0.00M
+Utilisasi jaringan: 0.0% (threshold 80%)
+Traffic Deltas (bytes): {'VoIP': 0, 'Video': 0, 'HTTP': 0}
+Hold Timers           : {'VoIP': 0, 'Video': 0, 'HTTP': 0}
+Active Classes        : []
+Excess Bandwidth: 11.00 Mbps
+Response Time (compute) : 1.31 ms
+Response Time (e2e/proposal target 300-500ms): 1001.68 ms
+======================================================================
+
+127.0.0.1 - - [11/May/2026 21:14:46] "GET /api/dashboard/overview HTTP/1.1" 200 -
+======================================================================
+ADAPTIVE QoS BANDWIDTH ADJUSTMENT [v2]
+======================================================================
+Adaptive Bandwidth Detected: 10.00 Mbps
+  VoIP=0.00M  Video=0.00M  HTTP=0.00M
+Utilisasi jaringan: 0.0% (threshold 80%)
+Traffic Deltas (bytes): {'VoIP': 0, 'Video': 0, 'HTTP': 0}
+Hold Timers           : {'VoIP': 0, 'Video': 0, 'HTTP': 0}
+Active Classes        : []
+Excess Bandwidth: 11.00 Mbps
+Response Time (compute) : 2.02 ms
+Response Time (e2e/proposal target 300-500ms): 1002.92 ms
+======================================================================
+
+127.0.0.1 - - [11/May/2026 21:14:48] "GET /api/dashboard/overview HTTP/1.1" 200 -
+======================================================================
+ADAPTIVE QoS BANDWIDTH ADJUSTMENT [v2]
+======================================================================
+Adaptive Bandwidth Detected: 10.00 Mbps
+  VoIP=0.00M  Video=0.00M  HTTP=0.00M
+Utilisasi jaringan: 0.0% (threshold 80%)
+Traffic Deltas (bytes): {'VoIP': 0, 'Video': 0, 'HTTP': 0}
+Hold Timers           : {'VoIP': 0, 'Video': 0, 'HTTP': 0}
+Active Classes        : []
+Excess Bandwidth: 11.00 Mbps
+Response Time (compute) : 1.24 ms
+Response Time (e2e/proposal target 300-500ms): 1002.30 ms
+======================================================================
+
+127.0.0.1 - - [11/May/2026 21:14:50] "GET /api/dashboard/overview HTTP/1.1" 200 -
+======================================================================
+ADAPTIVE QoS BANDWIDTH ADJUSTMENT [v2]
+======================================================================
+Adaptive Bandwidth Detected: 10.00 Mbps
+  VoIP=0.00M  Video=0.00M  HTTP=0.00M
+Utilisasi jaringan: 0.0% (threshold 80%)
+Traffic Deltas (bytes): {'VoIP': 0, 'Video': 0, 'HTTP': 0}
+Hold Timers           : {'VoIP': 0, 'Video': 0, 'HTTP': 0}
+Active Classes        : []
+Excess Bandwidth: 11.00 Mbps
+Response Time (compute) : 1.49 ms
+Response Time (e2e/proposal target 300-500ms): 1002.31 ms
+======================================================================
+
+127.0.0.1 - - [11/May/2026 21:14:52] "GET /api/dashboard/overview HTTP/1.1" 200 -
+======================================================================
+ADAPTIVE QoS BANDWIDTH ADJUSTMENT [v2]
+======================================================================
+Adaptive Bandwidth Detected: 10.00 Mbps
+  VoIP=0.00M  Video=0.00M  HTTP=0.00M
+Utilisasi jaringan: 0.0% (threshold 80%)
+Traffic Deltas (bytes): {'VoIP': 0, 'Video': 0, 'HTTP': 0}
+Hold Timers           : {'VoIP': 0, 'Video': 0, 'HTTP': 0}
+Active Classes        : []
+Excess Bandwidth: 11.00 Mbps
+Response Time (compute) : 1.64 ms
+Response Time (e2e/proposal target 300-500ms): 1002.21 ms
+======================================================================
+
+127.0.0.1 - - [11/May/2026 21:14:54] "GET /api/dashboard/overview HTTP/1.1" 200 -
+======================================================================
+ADAPTIVE QoS BANDWIDTH ADJUSTMENT [v2]
+======================================================================
+Adaptive Bandwidth Detected: 10.00 Mbps
+  VoIP=0.00M  Video=0.00M  HTTP=0.00M
+Utilisasi jaringan: 0.0% (threshold 80%)
+Traffic Deltas (bytes): {'VoIP': 0, 'Video': 0, 'HTTP': 0}
+Hold Timers           : {'VoIP': 0, 'Video': 0, 'HTTP': 0}
+Active Classes        : []
+Excess Bandwidth: 11.00 Mbps
+Response Time (compute) : 1.40 ms
+Response Time (e2e/proposal target 300-500ms): 1003.22 ms
+======================================================================
+
+127.0.0.1 - - [11/May/2026 21:14:56] "GET /api/dashboard/overview HTTP/1.1" 200 -
+======================================================================
+ADAPTIVE QoS BANDWIDTH ADJUSTMENT [v2]
+======================================================================
+Adaptive Bandwidth Detected: 10.00 Mbps
+  VoIP=0.00M  Video=0.00M  HTTP=0.00M
+Utilisasi jaringan: 0.0% (threshold 80%)
+Traffic Deltas (bytes): {'VoIP': 0, 'Video': 0, 'HTTP': 0}
+Hold Timers           : {'VoIP': 0, 'Video': 0, 'HTTP': 0}
+Active Classes        : []
+Excess Bandwidth: 11.00 Mbps
+Response Time (compute) : 1.39 ms
+Response Time (e2e/proposal target 300-500ms): 1002.91 ms
+======================================================================
+
+127.0.0.1 - - [11/May/2026 21:14:58] "GET /api/dashboard/overview HTTP/1.1" 200 -
+======================================================================
+ADAPTIVE QoS BANDWIDTH ADJUSTMENT [v2]
+======================================================================
+Adaptive Bandwidth Detected: 10.00 Mbps
+  VoIP=0.00M  Video=0.00M  HTTP=0.00M
+Utilisasi jaringan: 0.0% (threshold 80%)
+Traffic Deltas (bytes): {'VoIP': 0, 'Video': 0, 'HTTP': 0}
+Hold Timers           : {'VoIP': 0, 'Video': 0, 'HTTP': 0}
+Active Classes        : []
+Excess Bandwidth: 11.00 Mbps
+Response Time (compute) : 1.49 ms
+Response Time (e2e/proposal target 300-500ms): 1002.17 ms
+======================================================================
+
+127.0.0.1 - - [11/May/2026 21:15:00] "GET /api/dashboard/overview HTTP/1.1" 200 -
+======================================================================
+ADAPTIVE QoS BANDWIDTH ADJUSTMENT [v2]
+======================================================================
+Adaptive Bandwidth Detected: 10.00 Mbps
+  VoIP=0.00M  Video=0.00M  HTTP=0.00M
+Utilisasi jaringan: 0.0% (threshold 80%)
+Traffic Deltas (bytes): {'VoIP': 0, 'Video': 0, 'HTTP': 0}
+Hold Timers           : {'VoIP': 0, 'Video': 0, 'HTTP': 0}
+Active Classes        : []
+Excess Bandwidth: 11.00 Mbps
+Response Time (compute) : 1.38 ms
+Response Time (e2e/proposal target 300-500ms): 1002.56 ms
+======================================================================
+
+127.0.0.1 - - [11/May/2026 21:15:02] "GET /api/dashboard/overview HTTP/1.1" 200 -
+======================================================================
+ADAPTIVE QoS BANDWIDTH ADJUSTMENT [v2]
+======================================================================
+Adaptive Bandwidth Detected: 10.00 Mbps
+  VoIP=0.00M  Video=0.00M  HTTP=0.00M
+Utilisasi jaringan: 0.0% (threshold 80%)
+Traffic Deltas (bytes): {'VoIP': 0, 'Video': 0, 'HTTP': 0}
+Hold Timers           : {'VoIP': 0, 'Video': 0, 'HTTP': 0}
+Active Classes        : []
+Excess Bandwidth: 11.00 Mbps
+Response Time (compute) : 1.40 ms
+Response Time (e2e/proposal target 300-500ms): 1002.71 ms
+======================================================================
+
+127.0.0.1 - - [11/May/2026 21:15:04] "GET /api/dashboard/overview HTTP/1.1" 200 -
+======================================================================
+ADAPTIVE QoS BANDWIDTH ADJUSTMENT [v2]
+======================================================================
+Adaptive Bandwidth Detected: 10.00 Mbps
+  VoIP=0.00M  Video=0.00M  HTTP=0.00M
+Utilisasi jaringan: 0.0% (threshold 80%)
+Traffic Deltas (bytes): {'VoIP': 0, 'Video': 0, 'HTTP': 0}
+Hold Timers           : {'VoIP': 0, 'Video': 0, 'HTTP': 0}
+Active Classes        : []
+Excess Bandwidth: 11.00 Mbps
+Response Time (compute) : 1.42 ms
+Response Time (e2e/proposal target 300-500ms): 1002.89 ms
+======================================================================
+
+127.0.0.1 - - [11/May/2026 21:15:06] "GET /api/dashboard/overview HTTP/1.1" 200 -
+======================================================================
+ADAPTIVE QoS BANDWIDTH ADJUSTMENT [v2]
+======================================================================
+Adaptive Bandwidth Detected: 10.00 Mbps
+  VoIP=0.00M  Video=0.00M  HTTP=0.00M
+Utilisasi jaringan: 0.0% (threshold 80%)
+Traffic Deltas (bytes): {'VoIP': 0, 'Video': 0, 'HTTP': 0}
+Hold Timers           : {'VoIP': 0, 'Video': 0, 'HTTP': 0}
+Active Classes        : []
+Excess Bandwidth: 11.00 Mbps
+Response Time (compute) : 1.50 ms
+Response Time (e2e/proposal target 300-500ms): 1003.32 ms
+======================================================================
+
+192.168.1.100 - - [11/May/2026 21:15:08] "GET /anomaly HTTP/1.1" 200 -
+127.0.0.1 - - [11/May/2026 21:15:09] "GET /api/dashboard/overview HTTP/1.1" 200 -
+======================================================================
+ADAPTIVE QoS BANDWIDTH ADJUSTMENT [v2]
+======================================================================
+Adaptive Bandwidth Detected: 10.00 Mbps
+  VoIP=0.00M  Video=0.00M  HTTP=0.00M
+Utilisasi jaringan: 0.0% (threshold 80%)
+Traffic Deltas (bytes): {'VoIP': 0, 'Video': 0, 'HTTP': 0}
+Hold Timers           : {'VoIP': 0, 'Video': 0, 'HTTP': 0}
+Active Classes        : []
+Excess Bandwidth: 11.00 Mbps
+Response Time (compute) : 1.41 ms
+Response Time (e2e/proposal target 300-500ms): 1002.47 ms
+======================================================================
+
+127.0.0.1 - - [11/May/2026 21:15:11] "GET /api/dashboard/overview HTTP/1.1" 200 -
+======================================================================
+ADAPTIVE QoS BANDWIDTH ADJUSTMENT [v2]
+======================================================================
+Adaptive Bandwidth Detected: 10.00 Mbps
+  VoIP=0.00M  Video=0.00M  HTTP=0.00M
+Utilisasi jaringan: 0.0% (threshold 80%)
+Traffic Deltas (bytes): {'VoIP': 0, 'Video': 0, 'HTTP': 0}
+Hold Timers           : {'VoIP': 0, 'Video': 0, 'HTTP': 0}
+Active Classes        : []
+Excess Bandwidth: 11.00 Mbps
+Response Time (compute) : 1.69 ms
+Response Time (e2e/proposal target 300-500ms): 1002.55 ms
+======================================================================
+
+127.0.0.1 - - [11/May/2026 21:15:13] "GET /api/dashboard/overview HTTP/1.1" 200 -
+======================================================================
+ADAPTIVE QoS BANDWIDTH ADJUSTMENT [v2]
+======================================================================
+Adaptive Bandwidth Detected: 10.00 Mbps
+  VoIP=0.00M  Video=0.00M  HTTP=0.00M
+Utilisasi jaringan: 0.0% (threshold 80%)
+Traffic Deltas (bytes): {'VoIP': 0, 'Video': 0, 'HTTP': 0}
+Hold Timers           : {'VoIP': 0, 'Video': 0, 'HTTP': 0}
+Active Classes        : []
+Excess Bandwidth: 11.00 Mbps
+Response Time (compute) : 1.29 ms
+Response Time (e2e/proposal target 300-500ms): 1002.61 ms
+======================================================================
+
+127.0.0.1 - - [11/May/2026 21:15:15] "GET /api/dashboard/overview HTTP/1.1" 200 -
+======================================================================
+ADAPTIVE QoS BANDWIDTH ADJUSTMENT [v2]
+======================================================================
+Adaptive Bandwidth Detected: 10.00 Mbps
+  VoIP=0.00M  Video=0.00M  HTTP=0.00M
+Utilisasi jaringan: 0.0% (threshold 80%)
+Traffic Deltas (bytes): {'VoIP': 0, 'Video': 0, 'HTTP': 148}
+Hold Timers           : {'VoIP': 0, 'Video': 0, 'HTTP': 0}
+Active Classes        : []
+Excess Bandwidth: 11.00 Mbps
+Response Time (compute) : 1.70 ms
+Response Time (e2e/proposal target 300-500ms): 1002.99 ms
+======================================================================
+
+127.0.0.1 - - [11/May/2026 21:15:17] "GET /api/dashboard/overview HTTP/1.1" 200 -
+======================================================================
+ADAPTIVE QoS BANDWIDTH ADJUSTMENT [v2]
+======================================================================
+Adaptive Bandwidth Detected: 10.00 Mbps
+  VoIP=0.00M  Video=0.00M  HTTP=0.00M
+Utilisasi jaringan: 0.0% (threshold 80%)
+Traffic Deltas (bytes): {'VoIP': 0, 'Video': 0, 'HTTP': 74}
+Hold Timers           : {'VoIP': 0, 'Video': 0, 'HTTP': 0}
+Active Classes        : []
+Excess Bandwidth: 11.00 Mbps
+Response Time (compute) : 1.79 ms
+Response Time (e2e/proposal target 300-500ms): 1002.65 ms
+======================================================================
+
+127.0.0.1 - - [11/May/2026 21:15:19] "GET /api/dashboard/overview HTTP/1.1" 200 -
+======================================================================
+ADAPTIVE QoS BANDWIDTH ADJUSTMENT [v2]
+======================================================================
+Adaptive Bandwidth Detected: 10.00 Mbps
+  VoIP=0.00M  Video=0.00M  HTTP=0.00M
+Utilisasi jaringan: 0.0% (threshold 80%)
+Traffic Deltas (bytes): {'VoIP': 0, 'Video': 0, 'HTTP': 0}
+Hold Timers           : {'VoIP': 0, 'Video': 0, 'HTTP': 0}
+Active Classes        : []
+Excess Bandwidth: 11.00 Mbps
+Response Time (compute) : 1.42 ms
+Response Time (e2e/proposal target 300-500ms): 1003.08 ms
+======================================================================
+
+192.168.1.100 - - [11/May/2026 21:15:20] "GET /anomaly HTTP/1.1" 200 -
+127.0.0.1 - - [11/May/2026 21:15:21] "GET /api/dashboard/overview HTTP/1.1" 200 -
+======================================================================
+ADAPTIVE QoS BANDWIDTH ADJUSTMENT [v2]
+======================================================================
+Adaptive Bandwidth Detected: 10.00 Mbps
+  VoIP=0.00M  Video=0.00M  HTTP=0.00M
+Utilisasi jaringan: 0.0% (threshold 80%)
+Traffic Deltas (bytes): {'VoIP': 0, 'Video': 0, 'HTTP': 74}
+Hold Timers           : {'VoIP': 0, 'Video': 0, 'HTTP': 0}
+Active Classes        : []
+Excess Bandwidth: 11.00 Mbps
+Response Time (compute) : 1.49 ms
+Response Time (e2e/proposal target 300-500ms): 1002.90 ms
+======================================================================
+
+127.0.0.1 - - [11/May/2026 21:15:23] "GET /api/dashboard/overview HTTP/1.1" 200 -
+======================================================================
+ADAPTIVE QoS BANDWIDTH ADJUSTMENT [v2]
+======================================================================
+Adaptive Bandwidth Detected: 10.00 Mbps
+  VoIP=0.00M  Video=0.00M  HTTP=0.00M
+Utilisasi jaringan: 0.0% (threshold 80%)
+Traffic Deltas (bytes): {'VoIP': 0, 'Video': 0, 'HTTP': 0}
+Hold Timers           : {'VoIP': 0, 'Video': 0, 'HTTP': 0}
+Active Classes        : []
+Excess Bandwidth: 11.00 Mbps
+Response Time (compute) : 1.27 ms
+Response Time (e2e/proposal target 300-500ms): 1002.06 ms
+======================================================================
+
+127.0.0.1 - - [11/May/2026 21:15:25] "GET /api/dashboard/overview HTTP/1.1" 200 -
+======================================================================
+ADAPTIVE QoS BANDWIDTH ADJUSTMENT [v2]
+======================================================================
+Adaptive Bandwidth Detected: 10.00 Mbps
+  VoIP=0.00M  Video=0.00M  HTTP=0.00M
+Utilisasi jaringan: 0.0% (threshold 80%)
+Traffic Deltas (bytes): {'VoIP': 0, 'Video': 0, 'HTTP': 0}
+Hold Timers           : {'VoIP': 0, 'Video': 0, 'HTTP': 0}
+Active Classes        : []
+Excess Bandwidth: 11.00 Mbps
+Response Time (compute) : 1.40 ms
+Response Time (e2e/proposal target 300-500ms): 1002.08 ms
+======================================================================
+
+127.0.0.1 - - [11/May/2026 21:15:27] "GET /api/dashboard/overview HTTP/1.1" 200 -
+======================================================================
+ADAPTIVE QoS BANDWIDTH ADJUSTMENT [v2]
+======================================================================
+Adaptive Bandwidth Detected: 10.00 Mbps
+  VoIP=0.00M  Video=0.00M  HTTP=0.00M
+Utilisasi jaringan: 0.0% (threshold 80%)
+Traffic Deltas (bytes): {'VoIP': 0, 'Video': 0, 'HTTP': 0}
+Hold Timers           : {'VoIP': 0, 'Video': 0, 'HTTP': 0}
+Active Classes        : []
+Excess Bandwidth: 11.00 Mbps
+Response Time (compute) : 1.44 ms
+Response Time (e2e/proposal target 300-500ms): 1002.63 ms
+======================================================================
+
+127.0.0.1 - - [11/May/2026 21:15:29] "GET /api/dashboard/overview HTTP/1.1" 200 -
+======================================================================
+ADAPTIVE QoS BANDWIDTH ADJUSTMENT [v2]
+======================================================================
+Adaptive Bandwidth Detected: 10.00 Mbps
+  VoIP=0.00M  Video=0.00M  HTTP=0.00M
+Utilisasi jaringan: 0.0% (threshold 80%)
+Traffic Deltas (bytes): {'VoIP': 0, 'Video': 0, 'HTTP': 74}
+Hold Timers           : {'VoIP': 0, 'Video': 0, 'HTTP': 0}
+Active Classes        : []
+Excess Bandwidth: 11.00 Mbps
+Response Time (compute) : 1.31 ms
+Response Time (e2e/proposal target 300-500ms): 1001.91 ms
+======================================================================
+
+127.0.0.1 - - [11/May/2026 21:15:31] "GET /api/dashboard/overview HTTP/1.1" 200 -
+======================================================================
+ADAPTIVE QoS BANDWIDTH ADJUSTMENT [v2]
+======================================================================
+Adaptive Bandwidth Detected: 10.00 Mbps
+  VoIP=0.00M  Video=0.00M  HTTP=0.00M
+Utilisasi jaringan: 0.0% (threshold 80%)
+Traffic Deltas (bytes): {'VoIP': 0, 'Video': 0, 'HTTP': 0}
+Hold Timers           : {'VoIP': 0, 'Video': 0, 'HTTP': 0}
+Active Classes        : []
+Excess Bandwidth: 11.00 Mbps
+Response Time (compute) : 1.66 ms
+Response Time (e2e/proposal target 300-500ms): 1002.83 ms
+======================================================================
+
+127.0.0.1 - - [11/May/2026 21:15:33] "GET /api/dashboard/overview HTTP/1.1" 200 -
+======================================================================
+ADAPTIVE QoS BANDWIDTH ADJUSTMENT [v2]
+======================================================================
+Adaptive Bandwidth Detected: 10.00 Mbps
+  VoIP=0.00M  Video=0.00M  HTTP=0.00M
+Utilisasi jaringan: 0.0% (threshold 80%)
+Traffic Deltas (bytes): {'VoIP': 0, 'Video': 0, 'HTTP': 0}
+Hold Timers           : {'VoIP': 0, 'Video': 0, 'HTTP': 0}
+Active Classes        : []
+Excess Bandwidth: 11.00 Mbps
+Response Time (compute) : 1.64 ms
+Response Time (e2e/proposal target 300-500ms): 1003.03 ms
+======================================================================
+
+127.0.0.1 - - [11/May/2026 21:15:35] "GET /api/dashboard/overview HTTP/1.1" 200 -
+======================================================================
+ADAPTIVE QoS BANDWIDTH ADJUSTMENT [v2]
+======================================================================
+Adaptive Bandwidth Detected: 10.00 Mbps
+  VoIP=0.00M  Video=0.00M  HTTP=0.00M
+Utilisasi jaringan: 0.0% (threshold 80%)
+Traffic Deltas (bytes): {'VoIP': 0, 'Video': 0, 'HTTP': 0}
+Hold Timers           : {'VoIP': 0, 'Video': 0, 'HTTP': 0}
+Active Classes        : []
+Excess Bandwidth: 11.00 Mbps
+Response Time (compute) : 1.61 ms
+Response Time (e2e/proposal target 300-500ms): 1002.40 ms
+======================================================================
+
+127.0.0.1 - - [11/May/2026 21:15:37] "GET /api/dashboard/overview HTTP/1.1" 200 -
+======================================================================
+ADAPTIVE QoS BANDWIDTH ADJUSTMENT [v2]
+======================================================================
+Adaptive Bandwidth Detected: 10.00 Mbps
+  VoIP=0.00M  Video=0.00M  HTTP=0.00M
+Utilisasi jaringan: 0.0% (threshold 80%)
+Traffic Deltas (bytes): {'VoIP': 0, 'Video': 0, 'HTTP': 0}
+Hold Timers           : {'VoIP': 0, 'Video': 0, 'HTTP': 0}
+Active Classes        : []
+Excess Bandwidth: 11.00 Mbps
+Response Time (compute) : 1.30 ms
+Response Time (e2e/proposal target 300-500ms): 1002.24 ms
+======================================================================
+
+127.0.0.1 - - [11/May/2026 21:15:39] "GET /api/dashboard/overview HTTP/1.1" 200 -
+======================================================================
+ADAPTIVE QoS BANDWIDTH ADJUSTMENT [v2]
+======================================================================
+Adaptive Bandwidth Detected: 10.00 Mbps
+  VoIP=0.00M  Video=0.00M  HTTP=0.00M
+Utilisasi jaringan: 0.0% (threshold 80%)
+Traffic Deltas (bytes): {'VoIP': 0, 'Video': 0, 'HTTP': 0}
+Hold Timers           : {'VoIP': 0, 'Video': 0, 'HTTP': 0}
+Active Classes        : []
+Excess Bandwidth: 11.00 Mbps
+Response Time (compute) : 1.74 ms
+Response Time (e2e/proposal target 300-500ms): 1002.61 ms
+======================================================================
+
+127.0.0.1 - - [11/May/2026 21:15:41] "GET /api/dashboard/overview HTTP/1.1" 200 -
+======================================================================
+ADAPTIVE QoS BANDWIDTH ADJUSTMENT [v2]
+======================================================================
+Adaptive Bandwidth Detected: 10.00 Mbps
+  VoIP=0.00M  Video=0.00M  HTTP=0.00M
+Utilisasi jaringan: 0.0% (threshold 80%)
+Traffic Deltas (bytes): {'VoIP': 0, 'Video': 0, 'HTTP': 0}
+Hold Timers           : {'VoIP': 0, 'Video': 0, 'HTTP': 0}
+Active Classes        : []
+Excess Bandwidth: 11.00 Mbps
+Response Time (compute) : 1.52 ms
+Response Time (e2e/proposal target 300-500ms): 1002.48 ms
+======================================================================
+
+127.0.0.1 - - [11/May/2026 21:15:43] "GET /api/dashboard/overview HTTP/1.1" 200 -
+======================================================================
+ADAPTIVE QoS BANDWIDTH ADJUSTMENT [v2]
+======================================================================
+Adaptive Bandwidth Detected: 10.00 Mbps
+  VoIP=0.00M  Video=0.00M  HTTP=0.00M
+Utilisasi jaringan: 0.0% (threshold 80%)
+Traffic Deltas (bytes): {'VoIP': 0, 'Video': 0, 'HTTP': 0}
+Hold Timers           : {'VoIP': 0, 'Video': 0, 'HTTP': 0}
+Active Classes        : []
+Excess Bandwidth: 11.00 Mbps
+Response Time (compute) : 1.48 ms
+Response Time (e2e/proposal target 300-500ms): 1002.98 ms
+======================================================================
+
+127.0.0.1 - - [11/May/2026 21:15:45] "GET /api/dashboard/overview HTTP/1.1" 200 -
+======================================================================
+ADAPTIVE QoS BANDWIDTH ADJUSTMENT [v2]
+======================================================================
+Adaptive Bandwidth Detected: 10.00 Mbps
+  VoIP=0.00M  Video=0.00M  HTTP=0.00M
+Utilisasi jaringan: 0.0% (threshold 80%)
+Traffic Deltas (bytes): {'VoIP': 0, 'Video': 0, 'HTTP': 148}
+Hold Timers           : {'VoIP': 0, 'Video': 0, 'HTTP': 0}
+Active Classes        : []
+Excess Bandwidth: 11.00 Mbps
+Response Time (compute) : 1.27 ms
+Response Time (e2e/proposal target 300-500ms): 1001.68 ms
+======================================================================
+
+127.0.0.1 - - [11/May/2026 21:15:47] "GET /api/dashboard/overview HTTP/1.1" 200 -
+======================================================================
+ADAPTIVE QoS BANDWIDTH ADJUSTMENT [v2]
+======================================================================
+Adaptive Bandwidth Detected: 10.00 Mbps
+  VoIP=0.00M  Video=0.00M  HTTP=0.00M
+Utilisasi jaringan: 0.0% (threshold 80%)
+Traffic Deltas (bytes): {'VoIP': 0, 'Video': 0, 'HTTP': 74}
+Hold Timers           : {'VoIP': 0, 'Video': 0, 'HTTP': 0}
+Active Classes        : []
+Excess Bandwidth: 11.00 Mbps
+Response Time (compute) : 1.30 ms
+Response Time (e2e/proposal target 300-500ms): 1001.93 ms
+======================================================================
+
+127.0.0.1 - - [11/May/2026 21:15:49] "GET /api/dashboard/overview HTTP/1.1" 200 -
+======================================================================
+ADAPTIVE QoS BANDWIDTH ADJUSTMENT [v2]
+======================================================================
+Adaptive Bandwidth Detected: 10.00 Mbps
+  VoIP=0.00M  Video=0.00M  HTTP=0.00M
+Utilisasi jaringan: 0.0% (threshold 80%)
+Traffic Deltas (bytes): {'VoIP': 0, 'Video': 0, 'HTTP': 0}
+Hold Timers           : {'VoIP': 0, 'Video': 0, 'HTTP': 0}
+Active Classes        : []
+Excess Bandwidth: 11.00 Mbps
+Response Time (compute) : 1.19 ms
+Response Time (e2e/proposal target 300-500ms): 1002.36 ms
+======================================================================
+
+127.0.0.1 - - [11/May/2026 21:15:51] "GET /api/dashboard/overview HTTP/1.1" 200 -
+======================================================================
+ADAPTIVE QoS BANDWIDTH ADJUSTMENT [v2]
+======================================================================
+Adaptive Bandwidth Detected: 10.00 Mbps
+  VoIP=0.00M  Video=0.00M  HTTP=0.00M
+Utilisasi jaringan: 0.0% (threshold 80%)
+Traffic Deltas (bytes): {'VoIP': 0, 'Video': 0, 'HTTP': 74}
+Hold Timers           : {'VoIP': 0, 'Video': 0, 'HTTP': 0}
+Active Classes        : []
+Excess Bandwidth: 11.00 Mbps
+Response Time (compute) : 1.31 ms
+Response Time (e2e/proposal target 300-500ms): 1002.42 ms
+======================================================================
+
+127.0.0.1 - - [11/May/2026 21:15:53] "GET /api/dashboard/overview HTTP/1.1" 200 -
+======================================================================
+ADAPTIVE QoS BANDWIDTH ADJUSTMENT [v2]
+======================================================================
+Adaptive Bandwidth Detected: 10.00 Mbps
+  VoIP=0.00M  Video=0.00M  HTTP=0.00M
+Utilisasi jaringan: 0.0% (threshold 80%)
+Traffic Deltas (bytes): {'VoIP': 0, 'Video': 0, 'HTTP': 0}
+Hold Timers           : {'VoIP': 0, 'Video': 0, 'HTTP': 0}
+Active Classes        : []
+Excess Bandwidth: 11.00 Mbps
+Response Time (compute) : 1.38 ms
+Response Time (e2e/proposal target 300-500ms): 1001.83 ms
+======================================================================
+
+127.0.0.1 - - [11/May/2026 21:15:55] "GET /api/dashboard/overview HTTP/1.1" 200 -
+======================================================================
+ADAPTIVE QoS BANDWIDTH ADJUSTMENT [v2]
+======================================================================
+Adaptive Bandwidth Detected: 10.00 Mbps
+  VoIP=0.00M  Video=0.00M  HTTP=0.00M
+Utilisasi jaringan: 0.0% (threshold 80%)
+Traffic Deltas (bytes): {'VoIP': 0, 'Video': 0, 'HTTP': 0}
+Hold Timers           : {'VoIP': 0, 'Video': 0, 'HTTP': 0}
+Active Classes        : []
+Excess Bandwidth: 11.00 Mbps
+Response Time (compute) : 1.67 ms
+Response Time (e2e/proposal target 300-500ms): 1003.38 ms
+======================================================================
+
+127.0.0.1 - - [11/May/2026 21:15:57] "GET /api/dashboard/overview HTTP/1.1" 200 -
+======================================================================
+ADAPTIVE QoS BANDWIDTH ADJUSTMENT [v2]
+======================================================================
+Adaptive Bandwidth Detected: 10.00 Mbps
+  VoIP=0.00M  Video=0.00M  HTTP=0.00M
+Utilisasi jaringan: 0.0% (threshold 80%)
+Traffic Deltas (bytes): {'VoIP': 0, 'Video': 0, 'HTTP': 0}
+Hold Timers           : {'VoIP': 0, 'Video': 0, 'HTTP': 0}
+Active Classes        : []
+Excess Bandwidth: 11.00 Mbps
+Response Time (compute) : 1.66 ms
+Response Time (e2e/proposal target 300-500ms): 1002.26 ms
+======================================================================
+
+127.0.0.1 - - [11/May/2026 21:15:59] "GET /api/dashboard/overview HTTP/1.1" 200 -
+======================================================================
+ADAPTIVE QoS BANDWIDTH ADJUSTMENT [v2]
+======================================================================
+Adaptive Bandwidth Detected: 10.00 Mbps
+  VoIP=0.00M  Video=0.00M  HTTP=0.00M
+Utilisasi jaringan: 0.0% (threshold 80%)
+Traffic Deltas (bytes): {'VoIP': 0, 'Video': 0, 'HTTP': 74}
+Hold Timers           : {'VoIP': 0, 'Video': 0, 'HTTP': 0}
+Active Classes        : []
+Excess Bandwidth: 11.00 Mbps
+Response Time (compute) : 1.37 ms
+Response Time (e2e/proposal target 300-500ms): 1002.68 ms
+======================================================================
+
+127.0.0.1 - - [11/May/2026 21:16:01] "GET /api/dashboard/overview HTTP/1.1" 200 -
+======================================================================
+ADAPTIVE QoS BANDWIDTH ADJUSTMENT [v2]
+======================================================================
+Adaptive Bandwidth Detected: 10.00 Mbps
+  VoIP=0.00M  Video=0.00M  HTTP=0.00M
+Utilisasi jaringan: 0.0% (threshold 80%)
+Traffic Deltas (bytes): {'VoIP': 0, 'Video': 0, 'HTTP': 0}
+Hold Timers           : {'VoIP': 0, 'Video': 0, 'HTTP': 0}
+Active Classes        : []
+Excess Bandwidth: 11.00 Mbps
+Response Time (compute) : 1.38 ms
+Response Time (e2e/proposal target 300-500ms): 1001.99 ms
+======================================================================
+
+127.0.0.1 - - [11/May/2026 21:16:03] "GET /api/dashboard/overview HTTP/1.1" 200 -
+======================================================================
+ADAPTIVE QoS BANDWIDTH ADJUSTMENT [v2]
+======================================================================
+Adaptive Bandwidth Detected: 10.00 Mbps
+  VoIP=0.00M  Video=0.00M  HTTP=0.00M
+Utilisasi jaringan: 0.0% (threshold 80%)
+Traffic Deltas (bytes): {'VoIP': 0, 'Video': 0, 'HTTP': 0}
+Hold Timers           : {'VoIP': 0, 'Video': 0, 'HTTP': 0}
+Active Classes        : []
+Excess Bandwidth: 11.00 Mbps
+Response Time (compute) : 1.34 ms
+Response Time (e2e/proposal target 300-500ms): 1002.95 ms
+======================================================================
+
+127.0.0.1 - - [11/May/2026 21:16:05] "GET /api/dashboard/overview HTTP/1.1" 200 -
+======================================================================
+ADAPTIVE QoS BANDWIDTH ADJUSTMENT [v2]
+======================================================================
+Adaptive Bandwidth Detected: 10.00 Mbps
+  VoIP=0.00M  Video=0.00M  HTTP=0.00M
+Utilisasi jaringan: 0.0% (threshold 80%)
+Traffic Deltas (bytes): {'VoIP': 0, 'Video': 0, 'HTTP': 0}
+Hold Timers           : {'VoIP': 0, 'Video': 0, 'HTTP': 0}
+Active Classes        : []
+Excess Bandwidth: 11.00 Mbps
+Response Time (compute) : 2.24 ms
+Response Time (e2e/proposal target 300-500ms): 1003.54 ms
+======================================================================
+
+127.0.0.1 - - [11/May/2026 21:16:08] "GET /api/dashboard/overview HTTP/1.1" 200 -
+======================================================================
+ADAPTIVE QoS BANDWIDTH ADJUSTMENT [v2]
+======================================================================
+Adaptive Bandwidth Detected: 10.00 Mbps
+  VoIP=0.00M  Video=0.00M  HTTP=0.00M
+Utilisasi jaringan: 0.0% (threshold 80%)
+Traffic Deltas (bytes): {'VoIP': 0, 'Video': 0, 'HTTP': 0}
+Hold Timers           : {'VoIP': 0, 'Video': 0, 'HTTP': 0}
+Active Classes        : []
+Excess Bandwidth: 11.00 Mbps
+Response Time (compute) : 1.64 ms
+Response Time (e2e/proposal target 300-500ms): 1002.93 ms
+======================================================================
+
+127.0.0.1 - - [11/May/2026 21:16:10] "GET /api/dashboard/overview HTTP/1.1" 200 -
+======================================================================
+ADAPTIVE QoS BANDWIDTH ADJUSTMENT [v2]
+======================================================================
+Adaptive Bandwidth Detected: 10.00 Mbps
+  VoIP=0.00M  Video=0.00M  HTTP=0.00M
+Utilisasi jaringan: 0.0% (threshold 80%)
+Traffic Deltas (bytes): {'VoIP': 0, 'Video': 0, 'HTTP': 0}
+Hold Timers           : {'VoIP': 0, 'Video': 0, 'HTTP': 0}
+Active Classes        : []
+Excess Bandwidth: 11.00 Mbps
+Response Time (compute) : 1.32 ms
+Response Time (e2e/proposal target 300-500ms): 1002.25 ms
+======================================================================
+
+127.0.0.1 - - [11/May/2026 21:16:12] "GET /api/dashboard/overview HTTP/1.1" 200 -
+======================================================================
+ADAPTIVE QoS BANDWIDTH ADJUSTMENT [v2]
+======================================================================
+Adaptive Bandwidth Detected: 10.00 Mbps
+  VoIP=0.00M  Video=0.00M  HTTP=0.00M
+Utilisasi jaringan: 0.0% (threshold 80%)
+Traffic Deltas (bytes): {'VoIP': 0, 'Video': 0, 'HTTP': 0}
+Hold Timers           : {'VoIP': 0, 'Video': 0, 'HTTP': 0}
+Active Classes        : []
+Excess Bandwidth: 11.00 Mbps
+Response Time (compute) : 1.28 ms
+Response Time (e2e/proposal target 300-500ms): 1002.45 ms
+======================================================================
+
+127.0.0.1 - - [11/May/2026 21:16:14] "GET /api/dashboard/overview HTTP/1.1" 200 -
+======================================================================
+ADAPTIVE QoS BANDWIDTH ADJUSTMENT [v2]
+======================================================================
+Adaptive Bandwidth Detected: 10.00 Mbps
+  VoIP=0.00M  Video=0.00M  HTTP=0.00M
+Utilisasi jaringan: 0.0% (threshold 80%)
+Traffic Deltas (bytes): {'VoIP': 0, 'Video': 0, 'HTTP': 74}
+Hold Timers           : {'VoIP': 0, 'Video': 0, 'HTTP': 0}
+Active Classes        : []
+Excess Bandwidth: 11.00 Mbps
+Response Time (compute) : 1.57 ms
+Response Time (e2e/proposal target 300-500ms): 1003.05 ms
+======================================================================
+
+127.0.0.1 - - [11/May/2026 21:16:16] "GET /api/dashboard/overview HTTP/1.1" 200 -
+======================================================================
+ADAPTIVE QoS BANDWIDTH ADJUSTMENT [v2]
+======================================================================
+Adaptive Bandwidth Detected: 10.00 Mbps
+  VoIP=0.00M  Video=0.00M  HTTP=0.00M
+Utilisasi jaringan: 0.0% (threshold 80%)
+Traffic Deltas (bytes): {'VoIP': 0, 'Video': 0, 'HTTP': 74}
+Hold Timers           : {'VoIP': 0, 'Video': 0, 'HTTP': 0}
+Active Classes        : []
+Excess Bandwidth: 11.00 Mbps
+Response Time (compute) : 1.35 ms
+Response Time (e2e/proposal target 300-500ms): 1002.60 ms
+======================================================================
+
+127.0.0.1 - - [11/May/2026 21:16:18] "GET /api/dashboard/overview HTTP/1.1" 200 -
+======================================================================
+ADAPTIVE QoS BANDWIDTH ADJUSTMENT [v2]
+======================================================================
+Adaptive Bandwidth Detected: 10.00 Mbps
+  VoIP=0.00M  Video=0.00M  HTTP=0.00M
+Utilisasi jaringan: 0.0% (threshold 80%)
+Traffic Deltas (bytes): {'VoIP': 0, 'Video': 0, 'HTTP': 74}
+Hold Timers           : {'VoIP': 0, 'Video': 0, 'HTTP': 0}
+Active Classes        : []
+Excess Bandwidth: 11.00 Mbps
+Response Time (compute) : 1.25 ms
+Response Time (e2e/proposal target 300-500ms): 1002.10 ms
+======================================================================
+
+127.0.0.1 - - [11/May/2026 21:16:20] "GET /api/dashboard/overview HTTP/1.1" 200 -
+======================================================================
+ADAPTIVE QoS BANDWIDTH ADJUSTMENT [v2]
+======================================================================
+Adaptive Bandwidth Detected: 10.00 Mbps
+  VoIP=0.00M  Video=0.00M  HTTP=0.00M
+Utilisasi jaringan: 0.0% (threshold 80%)
+Traffic Deltas (bytes): {'VoIP': 0, 'Video': 0, 'HTTP': 0}
+Hold Timers           : {'VoIP': 0, 'Video': 0, 'HTTP': 0}
+Active Classes        : []
+Excess Bandwidth: 11.00 Mbps
+Response Time (compute) : 1.43 ms
+Response Time (e2e/proposal target 300-500ms): 1002.04 ms
+======================================================================
+
+127.0.0.1 - - [11/May/2026 21:16:22] "GET /api/dashboard/overview HTTP/1.1" 200 -
+======================================================================
+ADAPTIVE QoS BANDWIDTH ADJUSTMENT [v2]
+======================================================================
+Adaptive Bandwidth Detected: 10.00 Mbps
+  VoIP=0.00M  Video=0.00M  HTTP=0.00M
+Utilisasi jaringan: 0.0% (threshold 80%)
+Traffic Deltas (bytes): {'VoIP': 0, 'Video': 0, 'HTTP': 74}
+Hold Timers           : {'VoIP': 0, 'Video': 0, 'HTTP': 0}
+Active Classes        : []
+Excess Bandwidth: 11.00 Mbps
+Response Time (compute) : 1.69 ms
+Response Time (e2e/proposal target 300-500ms): 1002.72 ms
+======================================================================
+
+127.0.0.1 - - [11/May/2026 21:16:24] "GET /api/dashboard/overview HTTP/1.1" 200 -
+======================================================================
+ADAPTIVE QoS BANDWIDTH ADJUSTMENT [v2]
+======================================================================
+Adaptive Bandwidth Detected: 10.00 Mbps
+  VoIP=0.00M  Video=0.00M  HTTP=0.00M
+Utilisasi jaringan: 0.0% (threshold 80%)
+Traffic Deltas (bytes): {'VoIP': 0, 'Video': 0, 'HTTP': 0}
+Hold Timers           : {'VoIP': 0, 'Video': 0, 'HTTP': 0}
+Active Classes        : []
+Excess Bandwidth: 11.00 Mbps
+Response Time (compute) : 1.51 ms
+Response Time (e2e/proposal target 300-500ms): 1002.19 ms
+======================================================================
+
+127.0.0.1 - - [11/May/2026 21:16:26] "GET /api/dashboard/overview HTTP/1.1" 200 -
+======================================================================
+ADAPTIVE QoS BANDWIDTH ADJUSTMENT [v2]
+======================================================================
+Adaptive Bandwidth Detected: 10.00 Mbps
+  VoIP=0.00M  Video=0.00M  HTTP=0.00M
+Utilisasi jaringan: 0.0% (threshold 80%)
+Traffic Deltas (bytes): {'VoIP': 0, 'Video': 0, 'HTTP': 0}
+Hold Timers           : {'VoIP': 0, 'Video': 0, 'HTTP': 0}
+Active Classes        : []
+Excess Bandwidth: 11.00 Mbps
+Response Time (compute) : 1.71 ms
+Response Time (e2e/proposal target 300-500ms): 1003.11 ms
+======================================================================
+
+127.0.0.1 - - [11/May/2026 21:16:28] "GET /api/dashboard/overview HTTP/1.1" 200 -
+======================================================================
+ADAPTIVE QoS BANDWIDTH ADJUSTMENT [v2]
+======================================================================
+Adaptive Bandwidth Detected: 10.00 Mbps
+  VoIP=0.00M  Video=0.00M  HTTP=0.00M
+Utilisasi jaringan: 0.0% (threshold 80%)
+Traffic Deltas (bytes): {'VoIP': 0, 'Video': 0, 'HTTP': 0}
+Hold Timers           : {'VoIP': 0, 'Video': 0, 'HTTP': 0}
+Active Classes        : []
+Excess Bandwidth: 11.00 Mbps
+Response Time (compute) : 1.42 ms
+Response Time (e2e/proposal target 300-500ms): 1002.23 ms
+======================================================================
+
+127.0.0.1 - - [11/May/2026 21:16:30] "GET /api/dashboard/overview HTTP/1.1" 200 -
+======================================================================
+ADAPTIVE QoS BANDWIDTH ADJUSTMENT [v2]
+======================================================================
+Adaptive Bandwidth Detected: 10.00 Mbps
+  VoIP=0.00M  Video=0.00M  HTTP=0.00M
+Utilisasi jaringan: 0.0% (threshold 80%)
+Traffic Deltas (bytes): {'VoIP': 0, 'Video': 0, 'HTTP': 74}
+Hold Timers           : {'VoIP': 0, 'Video': 0, 'HTTP': 0}
+Active Classes        : []
+Excess Bandwidth: 11.00 Mbps
+Response Time (compute) : 1.38 ms
+Response Time (e2e/proposal target 300-500ms): 1002.60 ms
+======================================================================
+
+127.0.0.1 - - [11/May/2026 21:16:32] "GET /api/dashboard/overview HTTP/1.1" 200 -
+======================================================================
+ADAPTIVE QoS BANDWIDTH ADJUSTMENT [v2]
+======================================================================
+Adaptive Bandwidth Detected: 10.00 Mbps
+  VoIP=0.00M  Video=0.00M  HTTP=0.00M
+Utilisasi jaringan: 0.0% (threshold 80%)
+Traffic Deltas (bytes): {'VoIP': 0, 'Video': 0, 'HTTP': 0}
+Hold Timers           : {'VoIP': 0, 'Video': 0, 'HTTP': 0}
+Active Classes        : []
+Excess Bandwidth: 11.00 Mbps
+Response Time (compute) : 2.36 ms
+Response Time (e2e/proposal target 300-500ms): 1003.93 ms
+======================================================================
+
+127.0.0.1 - - [11/May/2026 21:16:34] "GET /api/dashboard/overview HTTP/1.1" 200 -
+======================================================================
+ADAPTIVE QoS BANDWIDTH ADJUSTMENT [v2]
+======================================================================
+Adaptive Bandwidth Detected: 10.00 Mbps
+  VoIP=0.00M  Video=0.00M  HTTP=0.00M
+Utilisasi jaringan: 0.0% (threshold 80%)
+Traffic Deltas (bytes): {'VoIP': 0, 'Video': 0, 'HTTP': 0}
+Hold Timers           : {'VoIP': 0, 'Video': 0, 'HTTP': 0}
+Active Classes        : []
+Excess Bandwidth: 11.00 Mbps
+Response Time (compute) : 0.75 ms
+Response Time (e2e/proposal target 300-500ms): 1001.60 ms
+======================================================================
+
+127.0.0.1 - - [11/May/2026 21:16:36] "GET /api/dashboard/overview HTTP/1.1" 200 -
+======================================================================
+ADAPTIVE QoS BANDWIDTH ADJUSTMENT [v2]
+======================================================================
+Adaptive Bandwidth Detected: 10.00 Mbps
+  VoIP=0.00M  Video=0.00M  HTTP=0.00M
+Utilisasi jaringan: 0.0% (threshold 80%)
+Traffic Deltas (bytes): {'VoIP': 0, 'Video': 0, 'HTTP': 0}
+Hold Timers           : {'VoIP': 0, 'Video': 0, 'HTTP': 0}
+Active Classes        : []
+Excess Bandwidth: 11.00 Mbps
+Response Time (compute) : 0.49 ms
+Response Time (e2e/proposal target 300-500ms): 1001.35 ms
+======================================================================
+
+======================================================================
+ADAPTIVE QoS BANDWIDTH ADJUSTMENT [v2]
+======================================================================
+Adaptive Bandwidth Detected: 10.00 Mbps
+  VoIP=0.00M  Video=0.00M  HTTP=0.00M
+Utilisasi jaringan: 0.0% (threshold 80%)
+Traffic Deltas (bytes): {'VoIP': 0, 'Video': 0, 'HTTP': 0}
+Hold Timers           : {'VoIP': 0, 'Video': 0, 'HTTP': 0}
+Active Classes        : []
+Excess Bandwidth: 11.00 Mbps
+Response Time (compute) : 0.82 ms
+Response Time (e2e/proposal target 300-500ms): 1001.61 ms
+======================================================================
+
+127.0.0.1 - - [11/May/2026 21:16:38] "GET /api/dashboard/overview HTTP/1.1" 200 -
+======================================================================
+ADAPTIVE QoS BANDWIDTH ADJUSTMENT [v2]
+======================================================================
+Adaptive Bandwidth Detected: 10.00 Mbps
+  VoIP=0.00M  Video=0.00M  HTTP=0.00M
+Utilisasi jaringan: 0.0% (threshold 80%)
+Traffic Deltas (bytes): {'VoIP': 0, 'Video': 0, 'HTTP': 0}
+Hold Timers           : {'VoIP': 0, 'Video': 0, 'HTTP': 0}
+Active Classes        : []
+Excess Bandwidth: 11.00 Mbps
+Response Time (compute) : 1.29 ms
+Response Time (e2e/proposal target 300-500ms): 1003.08 ms
+======================================================================
+
+127.0.0.1 - - [11/May/2026 21:16:40] "GET /api/dashboard/overview HTTP/1.1" 200 -
+======================================================================
+ADAPTIVE QoS BANDWIDTH ADJUSTMENT [v2]
+======================================================================
+Adaptive Bandwidth Detected: 10.00 Mbps
+  VoIP=0.00M  Video=0.00M  HTTP=0.00M
+Utilisasi jaringan: 0.0% (threshold 80%)
+Traffic Deltas (bytes): {'VoIP': 0, 'Video': 0, 'HTTP': 0}
+Hold Timers           : {'VoIP': 0, 'Video': 0, 'HTTP': 0}
+Active Classes        : []
+Excess Bandwidth: 11.00 Mbps
+Response Time (compute) : 1.28 ms
+Response Time (e2e/proposal target 300-500ms): 1002.60 ms
+======================================================================
+
+127.0.0.1 - - [11/May/2026 21:16:42] "GET /api/dashboard/overview HTTP/1.1" 200 -
+======================================================================
+ADAPTIVE QoS BANDWIDTH ADJUSTMENT [v2]
+======================================================================
+Adaptive Bandwidth Detected: 10.00 Mbps
+  VoIP=0.00M  Video=0.00M  HTTP=0.00M
+Utilisasi jaringan: 0.0% (threshold 80%)
+Traffic Deltas (bytes): {'VoIP': 0, 'Video': 0, 'HTTP': 74}
+Hold Timers           : {'VoIP': 0, 'Video': 0, 'HTTP': 0}
+Active Classes        : []
+Excess Bandwidth: 11.00 Mbps
+Response Time (compute) : 1.33 ms
+Response Time (e2e/proposal target 300-500ms): 1002.83 ms
+======================================================================
+
+127.0.0.1 - - [11/May/2026 21:16:44] "GET /api/dashboard/overview HTTP/1.1" 200 -
+======================================================================
+ADAPTIVE QoS BANDWIDTH ADJUSTMENT [v2]
+======================================================================
+Adaptive Bandwidth Detected: 10.00 Mbps
+  VoIP=0.00M  Video=0.00M  HTTP=0.00M
+Utilisasi jaringan: 0.0% (threshold 80%)
+Traffic Deltas (bytes): {'VoIP': 0, 'Video': 0, 'HTTP': 74}
+Hold Timers           : {'VoIP': 0, 'Video': 0, 'HTTP': 0}
+Active Classes        : []
+Excess Bandwidth: 11.00 Mbps
+Response Time (compute) : 1.49 ms
+Response Time (e2e/proposal target 300-500ms): 1002.72 ms
+======================================================================
+
+127.0.0.1 - - [11/May/2026 21:16:46] "GET /api/dashboard/overview HTTP/1.1" 200 -
+======================================================================
+ADAPTIVE QoS BANDWIDTH ADJUSTMENT [v2]
+======================================================================
+Adaptive Bandwidth Detected: 10.00 Mbps
+  VoIP=0.00M  Video=0.00M  HTTP=0.00M
+Utilisasi jaringan: 0.0% (threshold 80%)
+Traffic Deltas (bytes): {'VoIP': 0, 'Video': 0, 'HTTP': 74}
+Hold Timers           : {'VoIP': 0, 'Video': 0, 'HTTP': 0}
+Active Classes        : []
+Excess Bandwidth: 11.00 Mbps
+Response Time (compute) : 0.70 ms
+Response Time (e2e/proposal target 300-500ms): 1001.14 ms
+======================================================================
+
+127.0.0.1 - - [11/May/2026 21:16:48] "GET /api/dashboard/overview HTTP/1.1" 200 -
+======================================================================
+ADAPTIVE QoS BANDWIDTH ADJUSTMENT [v2]
+======================================================================
+Adaptive Bandwidth Detected: 10.00 Mbps
+  VoIP=0.00M  Video=0.00M  HTTP=0.00M
+Utilisasi jaringan: 0.0% (threshold 80%)
+Traffic Deltas (bytes): {'VoIP': 0, 'Video': 0, 'HTTP': 0}
+Hold Timers           : {'VoIP': 0, 'Video': 0, 'HTTP': 0}
+Active Classes        : []
+Excess Bandwidth: 11.00 Mbps
+Response Time (compute) : 0.50 ms
+Response Time (e2e/proposal target 300-500ms): 1001.32 ms
+======================================================================
+
+127.0.0.1 - - [11/May/2026 21:16:50] "GET /api/dashboard/overview HTTP/1.1" 200 -
+======================================================================
+ADAPTIVE QoS BANDWIDTH ADJUSTMENT [v2]
+======================================================================
+Adaptive Bandwidth Detected: 10.00 Mbps
+  VoIP=0.00M  Video=0.00M  HTTP=0.00M
+Utilisasi jaringan: 0.0% (threshold 80%)
+Traffic Deltas (bytes): {'VoIP': 0, 'Video': 0, 'HTTP': 74}
+Hold Timers           : {'VoIP': 0, 'Video': 0, 'HTTP': 0}
+Active Classes        : []
+Excess Bandwidth: 11.00 Mbps
+Response Time (compute) : 1.72 ms
+Response Time (e2e/proposal target 300-500ms): 1002.84 ms
+======================================================================
+
+127.0.0.1 - - [11/May/2026 21:16:52] "GET /api/dashboard/overview HTTP/1.1" 200 -
+======================================================================
+ADAPTIVE QoS BANDWIDTH ADJUSTMENT [v2]
+======================================================================
+Adaptive Bandwidth Detected: 10.00 Mbps
+  VoIP=0.00M  Video=0.00M  HTTP=0.00M
+Utilisasi jaringan: 0.0% (threshold 80%)
+Traffic Deltas (bytes): {'VoIP': 0, 'Video': 0, 'HTTP': 0}
+Hold Timers           : {'VoIP': 0, 'Video': 0, 'HTTP': 0}
+Active Classes        : []
+Excess Bandwidth: 11.00 Mbps
+Response Time (compute) : 0.39 ms
+Response Time (e2e/proposal target 300-500ms): 1001.54 ms
+======================================================================
+
+127.0.0.1 - - [11/May/2026 21:16:54] "GET /api/dashboard/overview HTTP/1.1" 200 -
+======================================================================
+ADAPTIVE QoS BANDWIDTH ADJUSTMENT [v2]
+======================================================================
+Adaptive Bandwidth Detected: 10.00 Mbps
+  VoIP=0.00M  Video=0.00M  HTTP=0.00M
+Utilisasi jaringan: 0.0% (threshold 80%)
+Traffic Deltas (bytes): {'VoIP': 0, 'Video': 0, 'HTTP': 0}
+Hold Timers           : {'VoIP': 0, 'Video': 0, 'HTTP': 0}
+Active Classes        : []
+Excess Bandwidth: 11.00 Mbps
+Response Time (compute) : 1.46 ms
+Response Time (e2e/proposal target 300-500ms): 1002.39 ms
+======================================================================
+
+127.0.0.1 - - [11/May/2026 21:16:56] "GET /api/dashboard/overview HTTP/1.1" 200 -
+======================================================================
+ADAPTIVE QoS BANDWIDTH ADJUSTMENT [v2]
+======================================================================
+Adaptive Bandwidth Detected: 10.00 Mbps
+  VoIP=0.00M  Video=0.00M  HTTP=0.00M
+Utilisasi jaringan: 0.0% (threshold 80%)
+Traffic Deltas (bytes): {'VoIP': 0, 'Video': 0, 'HTTP': 0}
+Hold Timers           : {'VoIP': 0, 'Video': 0, 'HTTP': 0}
+Active Classes        : []
+Excess Bandwidth: 11.00 Mbps
+Response Time (compute) : 1.44 ms
+Response Time (e2e/proposal target 300-500ms): 1003.48 ms
+======================================================================
+
+127.0.0.1 - - [11/May/2026 21:16:59] "GET /api/dashboard/overview HTTP/1.1" 200 -
+======================================================================
+ADAPTIVE QoS BANDWIDTH ADJUSTMENT [v2]
+======================================================================
+Adaptive Bandwidth Detected: 10.00 Mbps
+  VoIP=0.00M  Video=0.00M  HTTP=0.00M
+Utilisasi jaringan: 0.0% (threshold 80%)
+Traffic Deltas (bytes): {'VoIP': 0, 'Video': 0, 'HTTP': 74}
+Hold Timers           : {'VoIP': 0, 'Video': 0, 'HTTP': 0}
+Active Classes        : []
+Excess Bandwidth: 11.00 Mbps
+Response Time (compute) : 1.32 ms
+Response Time (e2e/proposal target 300-500ms): 1002.67 ms
+======================================================================
+
+127.0.0.1 - - [11/May/2026 21:17:01] "GET /api/dashboard/overview HTTP/1.1" 200 -
+======================================================================
+ADAPTIVE QoS BANDWIDTH ADJUSTMENT [v2]
+======================================================================
+Adaptive Bandwidth Detected: 10.00 Mbps
+  VoIP=0.00M  Video=0.00M  HTTP=0.00M
+Utilisasi jaringan: 0.0% (threshold 80%)
+Traffic Deltas (bytes): {'VoIP': 0, 'Video': 0, 'HTTP': 0}
+Hold Timers           : {'VoIP': 0, 'Video': 0, 'HTTP': 0}
+Active Classes        : []
+Excess Bandwidth: 11.00 Mbps
+Response Time (compute) : 1.30 ms
+Response Time (e2e/proposal target 300-500ms): 1002.52 ms
+======================================================================
+
+127.0.0.1 - - [11/May/2026 21:17:03] "GET /api/dashboard/overview HTTP/1.1" 200 -
+======================================================================
+ADAPTIVE QoS BANDWIDTH ADJUSTMENT [v2]
+======================================================================
+Adaptive Bandwidth Detected: 10.00 Mbps
+  VoIP=0.00M  Video=0.00M  HTTP=0.00M
+Utilisasi jaringan: 0.0% (threshold 80%)
+Traffic Deltas (bytes): {'VoIP': 0, 'Video': 0, 'HTTP': 0}
+Hold Timers           : {'VoIP': 0, 'Video': 0, 'HTTP': 0}
+Active Classes        : []
+Excess Bandwidth: 11.00 Mbps
+Response Time (compute) : 1.36 ms
+Response Time (e2e/proposal target 300-500ms): 1002.32 ms
+======================================================================
+
+127.0.0.1 - - [11/May/2026 21:17:05] "GET /api/dashboard/overview HTTP/1.1" 200 -
+======================================================================
+ADAPTIVE QoS BANDWIDTH ADJUSTMENT [v2]
+======================================================================
+Adaptive Bandwidth Detected: 10.00 Mbps
+  VoIP=0.00M  Video=0.00M  HTTP=0.00M
+Utilisasi jaringan: 0.0% (threshold 80%)
+Traffic Deltas (bytes): {'VoIP': 0, 'Video': 0, 'HTTP': 0}
+Hold Timers           : {'VoIP': 0, 'Video': 0, 'HTTP': 0}
+Active Classes        : []
+Excess Bandwidth: 11.00 Mbps
+Response Time (compute) : 1.30 ms
+Response Time (e2e/proposal target 300-500ms): 1002.24 ms
+======================================================================
+
+127.0.0.1 - - [11/May/2026 21:17:07] "GET /api/dashboard/overview HTTP/1.1" 200 -
+======================================================================
+ADAPTIVE QoS BANDWIDTH ADJUSTMENT [v2]
+======================================================================
+Adaptive Bandwidth Detected: 10.00 Mbps
+  VoIP=0.00M  Video=0.00M  HTTP=0.00M
+Utilisasi jaringan: 0.0% (threshold 80%)
+Traffic Deltas (bytes): {'VoIP': 0, 'Video': 0, 'HTTP': 0}
+Hold Timers           : {'VoIP': 0, 'Video': 0, 'HTTP': 0}
+Active Classes        : []
+Excess Bandwidth: 11.00 Mbps
+Response Time (compute) : 1.95 ms
+Response Time (e2e/proposal target 300-500ms): 1002.85 ms
+======================================================================
+
+127.0.0.1 - - [11/May/2026 21:17:09] "GET /api/dashboard/overview HTTP/1.1" 200 -
+======================================================================
+ADAPTIVE QoS BANDWIDTH ADJUSTMENT [v2]
+======================================================================
+Adaptive Bandwidth Detected: 10.00 Mbps
+  VoIP=0.00M  Video=0.00M  HTTP=0.00M
+Utilisasi jaringan: 0.0% (threshold 80%)
+Traffic Deltas (bytes): {'VoIP': 0, 'Video': 0, 'HTTP': 0}
+Hold Timers           : {'VoIP': 0, 'Video': 0, 'HTTP': 0}
+Active Classes        : []
+Excess Bandwidth: 11.00 Mbps
+Response Time (compute) : 1.35 ms
+Response Time (e2e/proposal target 300-500ms): 1001.62 ms
+======================================================================
+
+127.0.0.1 - - [11/May/2026 21:17:11] "GET /api/dashboard/overview HTTP/1.1" 200 -
+======================================================================
+ADAPTIVE QoS BANDWIDTH ADJUSTMENT [v2]
+======================================================================
+Adaptive Bandwidth Detected: 10.00 Mbps
+  VoIP=0.00M  Video=0.00M  HTTP=0.00M
+Utilisasi jaringan: 0.0% (threshold 80%)
+Traffic Deltas (bytes): {'VoIP': 0, 'Video': 0, 'HTTP': 0}
+Hold Timers           : {'VoIP': 0, 'Video': 0, 'HTTP': 0}
+Active Classes        : []
+Excess Bandwidth: 11.00 Mbps
+Response Time (compute) : 1.24 ms
+Response Time (e2e/proposal target 300-500ms): 1001.79 ms
+======================================================================
+
+127.0.0.1 - - [11/May/2026 21:17:13] "GET /api/dashboard/overview HTTP/1.1" 200 -
+======================================================================
+ADAPTIVE QoS BANDWIDTH ADJUSTMENT [v2]
+======================================================================
+Adaptive Bandwidth Detected: 10.00 Mbps
+  VoIP=0.00M  Video=0.00M  HTTP=0.00M
+Utilisasi jaringan: 0.0% (threshold 80%)
+Traffic Deltas (bytes): {'VoIP': 0, 'Video': 0, 'HTTP': 0}
+Hold Timers           : {'VoIP': 0, 'Video': 0, 'HTTP': 0}
+Active Classes        : []
+Excess Bandwidth: 11.00 Mbps
+Response Time (compute) : 1.44 ms
+Response Time (e2e/proposal target 300-500ms): 1002.57 ms
+======================================================================
+
+127.0.0.1 - - [11/May/2026 21:17:15] "GET /api/dashboard/overview HTTP/1.1" 200 -
+======================================================================
+ADAPTIVE QoS BANDWIDTH ADJUSTMENT [v2]
+======================================================================
+Adaptive Bandwidth Detected: 10.00 Mbps
+  VoIP=0.00M  Video=0.00M  HTTP=0.00M
+Utilisasi jaringan: 0.0% (threshold 80%)
+Traffic Deltas (bytes): {'VoIP': 0, 'Video': 0, 'HTTP': 0}
+Hold Timers           : {'VoIP': 0, 'Video': 0, 'HTTP': 0}
+Active Classes        : []
+Excess Bandwidth: 11.00 Mbps
+Response Time (compute) : 1.08 ms
+Response Time (e2e/proposal target 300-500ms): 1002.09 ms
+======================================================================
+
+127.0.0.1 - - [11/May/2026 21:17:17] "GET /api/dashboard/overview HTTP/1.1" 200 -
+======================================================================
+ADAPTIVE QoS BANDWIDTH ADJUSTMENT [v2]
+======================================================================
+Adaptive Bandwidth Detected: 10.00 Mbps
+  VoIP=0.00M  Video=0.00M  HTTP=0.00M
+Utilisasi jaringan: 0.0% (threshold 80%)
+Traffic Deltas (bytes): {'VoIP': 0, 'Video': 0, 'HTTP': 0}
+Hold Timers           : {'VoIP': 0, 'Video': 0, 'HTTP': 0}
+Active Classes        : []
+Excess Bandwidth: 11.00 Mbps
+Response Time (compute) : 1.33 ms
+Response Time (e2e/proposal target 300-500ms): 1002.19 ms
+======================================================================
+
+127.0.0.1 - - [11/May/2026 21:17:19] "GET /api/dashboard/overview HTTP/1.1" 200 -
+======================================================================
+ADAPTIVE QoS BANDWIDTH ADJUSTMENT [v2]
+======================================================================
+Adaptive Bandwidth Detected: 10.00 Mbps
+  VoIP=0.00M  Video=0.00M  HTTP=0.00M
+Utilisasi jaringan: 0.0% (threshold 80%)
+Traffic Deltas (bytes): {'VoIP': 0, 'Video': 0, 'HTTP': 0}
+Hold Timers           : {'VoIP': 0, 'Video': 0, 'HTTP': 0}
+Active Classes        : []
+Excess Bandwidth: 11.00 Mbps
+Response Time (compute) : 1.40 ms
+Response Time (e2e/proposal target 300-500ms): 1001.89 ms
+======================================================================
+
+127.0.0.1 - - [11/May/2026 21:17:21] "GET /api/dashboard/overview HTTP/1.1" 200 -
+======================================================================
+ADAPTIVE QoS BANDWIDTH ADJUSTMENT [v2]
+======================================================================
+Adaptive Bandwidth Detected: 10.00 Mbps
+  VoIP=0.00M  Video=0.00M  HTTP=0.00M
+Utilisasi jaringan: 0.0% (threshold 80%)
+Traffic Deltas (bytes): {'VoIP': 0, 'Video': 0, 'HTTP': 0}
+Hold Timers           : {'VoIP': 0, 'Video': 0, 'HTTP': 0}
+Active Classes        : []
+Excess Bandwidth: 11.00 Mbps
+Response Time (compute) : 1.30 ms
+Response Time (e2e/proposal target 300-500ms): 1002.57 ms
+======================================================================
+
+127.0.0.1 - - [11/May/2026 21:17:23] "GET /api/dashboard/overview HTTP/1.1" 200 -
+======================================================================
+ADAPTIVE QoS BANDWIDTH ADJUSTMENT [v2]
+======================================================================
+Adaptive Bandwidth Detected: 10.00 Mbps
+  VoIP=0.00M  Video=0.00M  HTTP=0.00M
+Utilisasi jaringan: 0.0% (threshold 80%)
+Traffic Deltas (bytes): {'VoIP': 0, 'Video': 0, 'HTTP': 0}
+Hold Timers           : {'VoIP': 0, 'Video': 0, 'HTTP': 0}
+Active Classes        : []
+Excess Bandwidth: 11.00 Mbps
+Response Time (compute) : 1.26 ms
+Response Time (e2e/proposal target 300-500ms): 1002.69 ms
+======================================================================
+
+127.0.0.1 - - [11/May/2026 21:17:25] "GET /api/dashboard/overview HTTP/1.1" 200 -
+======================================================================
+ADAPTIVE QoS BANDWIDTH ADJUSTMENT [v2]
+======================================================================
+Adaptive Bandwidth Detected: 10.00 Mbps
+  VoIP=0.00M  Video=0.00M  HTTP=0.00M
+Utilisasi jaringan: 0.0% (threshold 80%)
+Traffic Deltas (bytes): {'VoIP': 0, 'Video': 0, 'HTTP': 0}
+Hold Timers           : {'VoIP': 0, 'Video': 0, 'HTTP': 0}
+Active Classes        : []
+Excess Bandwidth: 11.00 Mbps
+Response Time (compute) : 1.28 ms
+Response Time (e2e/proposal target 300-500ms): 1002.47 ms
+======================================================================
+
+127.0.0.1 - - [11/May/2026 21:17:27] "GET /api/dashboard/overview HTTP/1.1" 200 -
+======================================================================
+ADAPTIVE QoS BANDWIDTH ADJUSTMENT [v2]
+======================================================================
+Adaptive Bandwidth Detected: 10.00 Mbps
+  VoIP=0.00M  Video=0.00M  HTTP=0.00M
+Utilisasi jaringan: 0.0% (threshold 80%)
+Traffic Deltas (bytes): {'VoIP': 0, 'Video': 0, 'HTTP': 0}
+Hold Timers           : {'VoIP': 0, 'Video': 0, 'HTTP': 0}
+Active Classes        : []
+Excess Bandwidth: 11.00 Mbps
+Response Time (compute) : 1.06 ms
+Response Time (e2e/proposal target 300-500ms): 1002.24 ms
+======================================================================
+
+127.0.0.1 - - [11/May/2026 21:17:29] "GET /api/dashboard/overview HTTP/1.1" 200 -
+======================================================================
+ADAPTIVE QoS BANDWIDTH ADJUSTMENT [v2]
+======================================================================
+Adaptive Bandwidth Detected: 10.00 Mbps
+  VoIP=0.00M  Video=0.00M  HTTP=0.00M
+Utilisasi jaringan: 0.0% (threshold 80%)
+Traffic Deltas (bytes): {'VoIP': 0, 'Video': 0, 'HTTP': 0}
+Hold Timers           : {'VoIP': 0, 'Video': 0, 'HTTP': 0}
+Active Classes        : []
+Excess Bandwidth: 11.00 Mbps
+Response Time (compute) : 1.37 ms
+Response Time (e2e/proposal target 300-500ms): 1002.48 ms
+======================================================================
+
+127.0.0.1 - - [11/May/2026 21:17:32] "GET /api/dashboard/overview HTTP/1.1" 200 -
+======================================================================
+ADAPTIVE QoS BANDWIDTH ADJUSTMENT [v2]
+======================================================================
+Adaptive Bandwidth Detected: 10.00 Mbps
+  VoIP=0.00M  Video=0.00M  HTTP=0.00M
+Utilisasi jaringan: 0.0% (threshold 80%)
+Traffic Deltas (bytes): {'VoIP': 0, 'Video': 0, 'HTTP': 0}
+Hold Timers           : {'VoIP': 0, 'Video': 0, 'HTTP': 0}
+Active Classes        : []
+Excess Bandwidth: 11.00 Mbps
+Response Time (compute) : 1.29 ms
+Response Time (e2e/proposal target 300-500ms): 1001.83 ms
+======================================================================
+
+127.0.0.1 - - [11/May/2026 21:17:34] "GET /api/dashboard/overview HTTP/1.1" 200 -
+======================================================================
+ADAPTIVE QoS BANDWIDTH ADJUSTMENT [v2]
+======================================================================
+Adaptive Bandwidth Detected: 10.00 Mbps
+  VoIP=0.00M  Video=0.00M  HTTP=0.00M
+Utilisasi jaringan: 0.0% (threshold 80%)
+Traffic Deltas (bytes): {'VoIP': 0, 'Video': 0, 'HTTP': 0}
+Hold Timers           : {'VoIP': 0, 'Video': 0, 'HTTP': 0}
+Active Classes        : []
+Excess Bandwidth: 11.00 Mbps
+Response Time (compute) : 1.21 ms
+Response Time (e2e/proposal target 300-500ms): 1002.23 ms
+======================================================================
+
+127.0.0.1 - - [11/May/2026 21:17:36] "GET /api/dashboard/overview HTTP/1.1" 200 -
+======================================================================
+ADAPTIVE QoS BANDWIDTH ADJUSTMENT [v2]
+======================================================================
+Adaptive Bandwidth Detected: 10.00 Mbps
+  VoIP=0.00M  Video=0.00M  HTTP=0.00M
+Utilisasi jaringan: 0.0% (threshold 80%)
+Traffic Deltas (bytes): {'VoIP': 0, 'Video': 0, 'HTTP': 0}
+Hold Timers           : {'VoIP': 0, 'Video': 0, 'HTTP': 0}
+Active Classes        : []
+Excess Bandwidth: 11.00 Mbps
+Response Time (compute) : 1.32 ms
+Response Time (e2e/proposal target 300-500ms): 1002.94 ms
+======================================================================
+
+127.0.0.1 - - [11/May/2026 21:17:38] "GET /api/dashboard/overview HTTP/1.1" 200 -
+======================================================================
+ADAPTIVE QoS BANDWIDTH ADJUSTMENT [v2]
+======================================================================
+Adaptive Bandwidth Detected: 10.00 Mbps
+  VoIP=0.00M  Video=0.00M  HTTP=0.00M
+Utilisasi jaringan: 0.0% (threshold 80%)
+Traffic Deltas (bytes): {'VoIP': 0, 'Video': 0, 'HTTP': 0}
+Hold Timers           : {'VoIP': 0, 'Video': 0, 'HTTP': 0}
+Active Classes        : []
+Excess Bandwidth: 11.00 Mbps
+Response Time (compute) : 0.47 ms
+Response Time (e2e/proposal target 300-500ms): 1001.81 ms
+======================================================================
+
+127.0.0.1 - - [11/May/2026 21:17:40] "GET /api/dashboard/overview HTTP/1.1" 200 -
+======================================================================
+ADAPTIVE QoS BANDWIDTH ADJUSTMENT [v2]
+======================================================================
+Adaptive Bandwidth Detected: 10.00 Mbps
+  VoIP=0.00M  Video=0.00M  HTTP=0.00M
+Utilisasi jaringan: 0.0% (threshold 80%)
+Traffic Deltas (bytes): {'VoIP': 0, 'Video': 0, 'HTTP': 0}
+Hold Timers           : {'VoIP': 0, 'Video': 0, 'HTTP': 0}
+Active Classes        : []
+Excess Bandwidth: 11.00 Mbps
+Response Time (compute) : 0.62 ms
+Response Time (e2e/proposal target 300-500ms): 1000.83 ms
+======================================================================
+
+127.0.0.1 - - [11/May/2026 21:17:42] "GET /api/dashboard/overview HTTP/1.1" 200 -
+======================================================================
+ADAPTIVE QoS BANDWIDTH ADJUSTMENT [v2]
+======================================================================
+Adaptive Bandwidth Detected: 10.00 Mbps
+  VoIP=0.00M  Video=0.00M  HTTP=0.00M
+Utilisasi jaringan: 0.0% (threshold 80%)
+Traffic Deltas (bytes): {'VoIP': 0, 'Video': 0, 'HTTP': 0}
+Hold Timers           : {'VoIP': 0, 'Video': 0, 'HTTP': 0}
+Active Classes        : []
+Excess Bandwidth: 11.00 Mbps
+Response Time (compute) : 1.32 ms
+Response Time (e2e/proposal target 300-500ms): 1002.61 ms
+======================================================================
+
+127.0.0.1 - - [11/May/2026 21:17:44] "GET /api/dashboard/overview HTTP/1.1" 200 -
+======================================================================
+ADAPTIVE QoS BANDWIDTH ADJUSTMENT [v2]
+======================================================================
+Adaptive Bandwidth Detected: 10.00 Mbps
+  VoIP=0.00M  Video=0.00M  HTTP=0.00M
+Utilisasi jaringan: 0.0% (threshold 80%)
+Traffic Deltas (bytes): {'VoIP': 0, 'Video': 0, 'HTTP': 74}
+Hold Timers           : {'VoIP': 0, 'Video': 0, 'HTTP': 0}
+Active Classes        : []
+Excess Bandwidth: 11.00 Mbps
+Response Time (compute) : 1.20 ms
+Response Time (e2e/proposal target 300-500ms): 1002.43 ms
+======================================================================
+
+127.0.0.1 - - [11/May/2026 21:17:46] "GET /api/dashboard/overview HTTP/1.1" 200 -
+======================================================================
+ADAPTIVE QoS BANDWIDTH ADJUSTMENT [v2]
+======================================================================
+Adaptive Bandwidth Detected: 10.00 Mbps
+  VoIP=0.00M  Video=0.00M  HTTP=0.00M
+Utilisasi jaringan: 0.0% (threshold 80%)
+Traffic Deltas (bytes): {'VoIP': 0, 'Video': 0, 'HTTP': 74}
+Hold Timers           : {'VoIP': 0, 'Video': 0, 'HTTP': 0}
+Active Classes        : []
+Excess Bandwidth: 11.00 Mbps
+Response Time (compute) : 1.24 ms
+Response Time (e2e/proposal target 300-500ms): 1002.18 ms
+======================================================================
+
+127.0.0.1 - - [11/May/2026 21:17:48] "GET /api/dashboard/overview HTTP/1.1" 200 -
+======================================================================
+ADAPTIVE QoS BANDWIDTH ADJUSTMENT [v2]
+======================================================================
+Adaptive Bandwidth Detected: 10.00 Mbps
+  VoIP=0.00M  Video=0.00M  HTTP=0.00M
+Utilisasi jaringan: 0.0% (threshold 80%)
+Traffic Deltas (bytes): {'VoIP': 0, 'Video': 0, 'HTTP': 74}
+Hold Timers           : {'VoIP': 0, 'Video': 0, 'HTTP': 0}
+Active Classes        : []
+Excess Bandwidth: 11.00 Mbps
+Response Time (compute) : 2.07 ms
+Response Time (e2e/proposal target 300-500ms): 1003.33 ms
+======================================================================
+
+127.0.0.1 - - [11/May/2026 21:17:50] "GET /api/dashboard/overview HTTP/1.1" 200 -
+======================================================================
+ADAPTIVE QoS BANDWIDTH ADJUSTMENT [v2]
+======================================================================
+Adaptive Bandwidth Detected: 10.00 Mbps
+  VoIP=0.00M  Video=0.00M  HTTP=0.00M
+Utilisasi jaringan: 0.0% (threshold 80%)
+Traffic Deltas (bytes): {'VoIP': 0, 'Video': 0, 'HTTP': 0}
+Hold Timers           : {'VoIP': 0, 'Video': 0, 'HTTP': 0}
+Active Classes        : []
+Excess Bandwidth: 11.00 Mbps
+Response Time (compute) : 1.89 ms
+Response Time (e2e/proposal target 300-500ms): 1002.66 ms
+======================================================================
+
+127.0.0.1 - - [11/May/2026 21:17:52] "GET /api/dashboard/overview HTTP/1.1" 200 -
+======================================================================
+ADAPTIVE QoS BANDWIDTH ADJUSTMENT [v2]
+======================================================================
+Adaptive Bandwidth Detected: 10.00 Mbps
+  VoIP=0.00M  Video=0.00M  HTTP=0.00M
+Utilisasi jaringan: 0.0% (threshold 80%)
+Traffic Deltas (bytes): {'VoIP': 0, 'Video': 0, 'HTTP': 74}
+Hold Timers           : {'VoIP': 0, 'Video': 0, 'HTTP': 0}
+Active Classes        : []
+Excess Bandwidth: 11.00 Mbps
+Response Time (compute) : 1.47 ms
+Response Time (e2e/proposal target 300-500ms): 1002.52 ms
+======================================================================
+
+127.0.0.1 - - [11/May/2026 21:17:54] "GET /api/dashboard/overview HTTP/1.1" 200 -
+======================================================================
+ADAPTIVE QoS BANDWIDTH ADJUSTMENT [v2]
+======================================================================
+Adaptive Bandwidth Detected: 10.00 Mbps
+  VoIP=0.00M  Video=0.00M  HTTP=0.00M
+Utilisasi jaringan: 0.0% (threshold 80%)
+Traffic Deltas (bytes): {'VoIP': 0, 'Video': 0, 'HTTP': 0}
+Hold Timers           : {'VoIP': 0, 'Video': 0, 'HTTP': 0}
+Active Classes        : []
+Excess Bandwidth: 11.00 Mbps
+Response Time (compute) : 0.46 ms
+Response Time (e2e/proposal target 300-500ms): 1001.30 ms
+======================================================================
+
+======================================================================
+ADAPTIVE QoS BANDWIDTH ADJUSTMENT [v2]
+======================================================================
+Adaptive Bandwidth Detected: 10.00 Mbps
+  VoIP=0.00M  Video=0.00M  HTTP=0.00M
+Utilisasi jaringan: 0.0% (threshold 80%)
+Traffic Deltas (bytes): {'VoIP': 0, 'Video': 0, 'HTTP': 0}
+Hold Timers           : {'VoIP': 0, 'Video': 0, 'HTTP': 0}
+Active Classes        : []
+Excess Bandwidth: 11.00 Mbps
+Response Time (compute) : 2.32 ms
+Response Time (e2e/proposal target 300-500ms): 1003.37 ms
+======================================================================
+
+127.0.0.1 - - [11/May/2026 21:17:56] "GET /api/dashboard/overview HTTP/1.1" 200 -
+======================================================================
+ADAPTIVE QoS BANDWIDTH ADJUSTMENT [v2]
+======================================================================
+Adaptive Bandwidth Detected: 10.00 Mbps
+  VoIP=0.00M  Video=0.00M  HTTP=0.00M
+Utilisasi jaringan: 0.0% (threshold 80%)
+Traffic Deltas (bytes): {'VoIP': 0, 'Video': 0, 'HTTP': 0}
+Hold Timers           : {'VoIP': 0, 'Video': 0, 'HTTP': 0}
+Active Classes        : []
+Excess Bandwidth: 11.00 Mbps
+Response Time (compute) : 0.74 ms
+Response Time (e2e/proposal target 300-500ms): 1001.77 ms
+======================================================================
+
+127.0.0.1 - - [11/May/2026 21:17:58] "GET /api/dashboard/overview HTTP/1.1" 200 -
+======================================================================
+ADAPTIVE QoS BANDWIDTH ADJUSTMENT [v2]
+======================================================================
+Adaptive Bandwidth Detected: 10.00 Mbps
+  VoIP=0.00M  Video=0.00M  HTTP=0.00M
+Utilisasi jaringan: 0.0% (threshold 80%)
+Traffic Deltas (bytes): {'VoIP': 0, 'Video': 0, 'HTTP': 74}
+Hold Timers           : {'VoIP': 0, 'Video': 0, 'HTTP': 0}
+Active Classes        : []
+Excess Bandwidth: 11.00 Mbps
+Response Time (compute) : 1.11 ms
+Response Time (e2e/proposal target 300-500ms): 1001.91 ms
+======================================================================
+
+127.0.0.1 - - [11/May/2026 21:18:00] "GET /api/dashboard/overview HTTP/1.1" 200 -
+======================================================================
+ADAPTIVE QoS BANDWIDTH ADJUSTMENT [v2]
+======================================================================
+Adaptive Bandwidth Detected: 10.00 Mbps
+  VoIP=0.00M  Video=0.00M  HTTP=0.00M
+Utilisasi jaringan: 0.0% (threshold 80%)
+Traffic Deltas (bytes): {'VoIP': 0, 'Video': 0, 'HTTP': 0}
+Hold Timers           : {'VoIP': 0, 'Video': 0, 'HTTP': 0}
+Active Classes        : []
+Excess Bandwidth: 11.00 Mbps
+Response Time (compute) : 1.36 ms
+Response Time (e2e/proposal target 300-500ms): 1002.13 ms
+======================================================================
+
+127.0.0.1 - - [11/May/2026 21:18:02] "GET /api/dashboard/overview HTTP/1.1" 200 -
+======================================================================
+ADAPTIVE QoS BANDWIDTH ADJUSTMENT [v2]
+======================================================================
+Adaptive Bandwidth Detected: 10.00 Mbps
+  VoIP=0.00M  Video=0.00M  HTTP=0.00M
+Utilisasi jaringan: 0.0% (threshold 80%)
+Traffic Deltas (bytes): {'VoIP': 0, 'Video': 0, 'HTTP': 0}
+Hold Timers           : {'VoIP': 0, 'Video': 0, 'HTTP': 0}
+Active Classes        : []
+Excess Bandwidth: 11.00 Mbps
+Response Time (compute) : 0.42 ms
+Response Time (e2e/proposal target 300-500ms): 1001.35 ms
+======================================================================
+
+127.0.0.1 - - [11/May/2026 21:18:04] "GET /api/dashboard/overview HTTP/1.1" 200 -
+======================================================================
+ADAPTIVE QoS BANDWIDTH ADJUSTMENT [v2]
+======================================================================
+Adaptive Bandwidth Detected: 10.00 Mbps
+  VoIP=0.00M  Video=0.00M  HTTP=0.00M
+Utilisasi jaringan: 0.0% (threshold 80%)
+Traffic Deltas (bytes): {'VoIP': 0, 'Video': 0, 'HTTP': 0}
+Hold Timers           : {'VoIP': 0, 'Video': 0, 'HTTP': 0}
+Active Classes        : []
+Excess Bandwidth: 11.00 Mbps
+Response Time (compute) : 1.92 ms
+Response Time (e2e/proposal target 300-500ms): 1003.40 ms
+======================================================================
+
+127.0.0.1 - - [11/May/2026 21:18:06] "GET /api/dashboard/overview HTTP/1.1" 200 -
+======================================================================
+ADAPTIVE QoS BANDWIDTH ADJUSTMENT [v2]
+======================================================================
+Adaptive Bandwidth Detected: 10.00 Mbps
+  VoIP=0.00M  Video=0.00M  HTTP=0.00M
+Utilisasi jaringan: 0.0% (threshold 80%)
+Traffic Deltas (bytes): {'VoIP': 0, 'Video': 0, 'HTTP': 0}
+Hold Timers           : {'VoIP': 0, 'Video': 0, 'HTTP': 0}
+Active Classes        : []
+Excess Bandwidth: 11.00 Mbps
+Response Time (compute) : 1.78 ms
+Response Time (e2e/proposal target 300-500ms): 1003.31 ms
+======================================================================
+
+127.0.0.1 - - [11/May/2026 21:18:09] "GET /api/dashboard/overview HTTP/1.1" 200 -
+======================================================================
+ADAPTIVE QoS BANDWIDTH ADJUSTMENT [v2]
+======================================================================
+Adaptive Bandwidth Detected: 10.00 Mbps
+  VoIP=0.00M  Video=0.00M  HTTP=0.00M
+Utilisasi jaringan: 0.0% (threshold 80%)
+Traffic Deltas (bytes): {'VoIP': 0, 'Video': 0, 'HTTP': 0}
+Hold Timers           : {'VoIP': 0, 'Video': 0, 'HTTP': 0}
+Active Classes        : []
+Excess Bandwidth: 11.00 Mbps
+Response Time (compute) : 0.65 ms
+Response Time (e2e/proposal target 300-500ms): 1001.95 ms
+======================================================================
+
+127.0.0.1 - - [11/May/2026 21:18:11] "GET /api/dashboard/overview HTTP/1.1" 200 -
+======================================================================
+ADAPTIVE QoS BANDWIDTH ADJUSTMENT [v2]
+======================================================================
+Adaptive Bandwidth Detected: 10.00 Mbps
+  VoIP=0.00M  Video=0.00M  HTTP=0.00M
+Utilisasi jaringan: 0.0% (threshold 80%)
+Traffic Deltas (bytes): {'VoIP': 0, 'Video': 0, 'HTTP': 0}
+Hold Timers           : {'VoIP': 0, 'Video': 0, 'HTTP': 0}
+Active Classes        : []
+Excess Bandwidth: 11.00 Mbps
+Response Time (compute) : 1.32 ms
+Response Time (e2e/proposal target 300-500ms): 1002.15 ms
+======================================================================
+
+127.0.0.1 - - [11/May/2026 21:18:13] "GET /api/dashboard/overview HTTP/1.1" 200 -
+======================================================================
+ADAPTIVE QoS BANDWIDTH ADJUSTMENT [v2]
+======================================================================
+Adaptive Bandwidth Detected: 10.00 Mbps
+  VoIP=0.00M  Video=0.00M  HTTP=0.00M
+Utilisasi jaringan: 0.0% (threshold 80%)
+Traffic Deltas (bytes): {'VoIP': 0, 'Video': 0, 'HTTP': 0}
+Hold Timers           : {'VoIP': 0, 'Video': 0, 'HTTP': 0}
+Active Classes        : []
+Excess Bandwidth: 11.00 Mbps
+Response Time (compute) : 1.64 ms
+Response Time (e2e/proposal target 300-500ms): 1002.21 ms
+======================================================================
+
+127.0.0.1 - - [11/May/2026 21:18:15] "GET /api/dashboard/overview HTTP/1.1" 200 -
+======================================================================
+ADAPTIVE QoS BANDWIDTH ADJUSTMENT [v2]
+======================================================================
+Adaptive Bandwidth Detected: 10.00 Mbps
+  VoIP=0.00M  Video=0.00M  HTTP=0.00M
+Utilisasi jaringan: 0.0% (threshold 80%)
+Traffic Deltas (bytes): {'VoIP': 0, 'Video': 0, 'HTTP': 0}
+Hold Timers           : {'VoIP': 0, 'Video': 0, 'HTTP': 0}
+Active Classes        : []
+Excess Bandwidth: 11.00 Mbps
+Response Time (compute) : 1.60 ms
+Response Time (e2e/proposal target 300-500ms): 1002.60 ms
+======================================================================
+
+127.0.0.1 - - [11/May/2026 21:18:17] "GET /api/dashboard/overview HTTP/1.1" 200 -
+======================================================================
+ADAPTIVE QoS BANDWIDTH ADJUSTMENT [v2]
+======================================================================
+Adaptive Bandwidth Detected: 10.00 Mbps
+  VoIP=0.00M  Video=0.00M  HTTP=0.00M
+Utilisasi jaringan: 0.0% (threshold 80%)
+Traffic Deltas (bytes): {'VoIP': 0, 'Video': 0, 'HTTP': 0}
+Hold Timers           : {'VoIP': 0, 'Video': 0, 'HTTP': 0}
+Active Classes        : []
+Excess Bandwidth: 11.00 Mbps
+Response Time (compute) : 1.47 ms
+Response Time (e2e/proposal target 300-500ms): 1002.17 ms
+======================================================================
+
+127.0.0.1 - - [11/May/2026 21:18:19] "GET /api/dashboard/overview HTTP/1.1" 200 -
+======================================================================
+ADAPTIVE QoS BANDWIDTH ADJUSTMENT [v2]
+======================================================================
+Adaptive Bandwidth Detected: 10.00 Mbps
+  VoIP=0.00M  Video=0.00M  HTTP=0.00M
+Utilisasi jaringan: 0.0% (threshold 80%)
+Traffic Deltas (bytes): {'VoIP': 0, 'Video': 0, 'HTTP': 0}
+Hold Timers           : {'VoIP': 0, 'Video': 0, 'HTTP': 0}
+Active Classes        : []
+Excess Bandwidth: 11.00 Mbps
+Response Time (compute) : 1.54 ms
+Response Time (e2e/proposal target 300-500ms): 1001.97 ms
+======================================================================
+
+127.0.0.1 - - [11/May/2026 21:18:21] "GET /api/dashboard/overview HTTP/1.1" 200 -
+======================================================================
+ADAPTIVE QoS BANDWIDTH ADJUSTMENT [v2]
+======================================================================
+Adaptive Bandwidth Detected: 10.00 Mbps
+  VoIP=0.00M  Video=0.00M  HTTP=0.00M
+Utilisasi jaringan: 0.0% (threshold 80%)
+Traffic Deltas (bytes): {'VoIP': 0, 'Video': 0, 'HTTP': 0}
+Hold Timers           : {'VoIP': 0, 'Video': 0, 'HTTP': 0}
+Active Classes        : []
+Excess Bandwidth: 11.00 Mbps
+Response Time (compute) : 1.38 ms
+Response Time (e2e/proposal target 300-500ms): 1002.18 ms
+======================================================================
+
+127.0.0.1 - - [11/May/2026 21:18:23] "GET /api/dashboard/overview HTTP/1.1" 200 -
+======================================================================
+ADAPTIVE QoS BANDWIDTH ADJUSTMENT [v2]
+======================================================================
+Adaptive Bandwidth Detected: 10.00 Mbps
+  VoIP=0.00M  Video=0.00M  HTTP=0.00M
+Utilisasi jaringan: 0.0% (threshold 80%)
+Traffic Deltas (bytes): {'VoIP': 0, 'Video': 0, 'HTTP': 0}
+Hold Timers           : {'VoIP': 0, 'Video': 0, 'HTTP': 0}
+Active Classes        : []
+Excess Bandwidth: 11.00 Mbps
+Response Time (compute) : 1.66 ms
+Response Time (e2e/proposal target 300-500ms): 1002.48 ms
+======================================================================
+
+127.0.0.1 - - [11/May/2026 21:18:25] "GET /api/dashboard/overview HTTP/1.1" 200 -
+======================================================================
+ADAPTIVE QoS BANDWIDTH ADJUSTMENT [v2]
+======================================================================
+Adaptive Bandwidth Detected: 10.00 Mbps
+  VoIP=0.00M  Video=0.00M  HTTP=0.00M
+Utilisasi jaringan: 0.0% (threshold 80%)
+Traffic Deltas (bytes): {'VoIP': 0, 'Video': 0, 'HTTP': 0}
+Hold Timers           : {'VoIP': 0, 'Video': 0, 'HTTP': 0}
+Active Classes        : []
+Excess Bandwidth: 11.00 Mbps
+Response Time (compute) : 1.22 ms
+Response Time (e2e/proposal target 300-500ms): 1002.18 ms
+======================================================================
+
+127.0.0.1 - - [11/May/2026 21:18:27] "GET /api/dashboard/overview HTTP/1.1" 200 -
+======================================================================
+ADAPTIVE QoS BANDWIDTH ADJUSTMENT [v2]
+======================================================================
+Adaptive Bandwidth Detected: 10.00 Mbps
+  VoIP=0.00M  Video=0.00M  HTTP=0.00M
+Utilisasi jaringan: 0.0% (threshold 80%)
+Traffic Deltas (bytes): {'VoIP': 0, 'Video': 0, 'HTTP': 0}
+Hold Timers           : {'VoIP': 0, 'Video': 0, 'HTTP': 0}
+Active Classes        : []
+Excess Bandwidth: 11.00 Mbps
+Response Time (compute) : 1.61 ms
+Response Time (e2e/proposal target 300-500ms): 1003.22 ms
+======================================================================
+
+127.0.0.1 - - [11/May/2026 21:18:29] "GET /api/dashboard/overview HTTP/1.1" 200 -
+======================================================================
+ADAPTIVE QoS BANDWIDTH ADJUSTMENT [v2]
+======================================================================
+Adaptive Bandwidth Detected: 10.00 Mbps
+  VoIP=0.00M  Video=0.00M  HTTP=0.00M
+Utilisasi jaringan: 0.0% (threshold 80%)
+Traffic Deltas (bytes): {'VoIP': 0, 'Video': 0, 'HTTP': 0}
+Hold Timers           : {'VoIP': 0, 'Video': 0, 'HTTP': 0}
+Active Classes        : []
+Excess Bandwidth: 11.00 Mbps
+Response Time (compute) : 1.47 ms
+Response Time (e2e/proposal target 300-500ms): 1002.88 ms
+======================================================================
+
+127.0.0.1 - - [11/May/2026 21:18:31] "GET /api/dashboard/overview HTTP/1.1" 200 -
+======================================================================
+ADAPTIVE QoS BANDWIDTH ADJUSTMENT [v2]
+======================================================================
+Adaptive Bandwidth Detected: 10.00 Mbps
+  VoIP=0.00M  Video=0.00M  HTTP=0.00M
+Utilisasi jaringan: 0.0% (threshold 80%)
+Traffic Deltas (bytes): {'VoIP': 0, 'Video': 0, 'HTTP': 0}
+Hold Timers           : {'VoIP': 0, 'Video': 0, 'HTTP': 0}
+Active Classes        : []
+Excess Bandwidth: 11.00 Mbps
+Response Time (compute) : 1.65 ms
+Response Time (e2e/proposal target 300-500ms): 1003.27 ms
+======================================================================
+
+127.0.0.1 - - [11/May/2026 21:18:33] "GET /api/dashboard/overview HTTP/1.1" 200 -
+======================================================================
+ADAPTIVE QoS BANDWIDTH ADJUSTMENT [v2]
+======================================================================
+Adaptive Bandwidth Detected: 10.00 Mbps
+  VoIP=0.00M  Video=0.00M  HTTP=0.00M
+Utilisasi jaringan: 0.0% (threshold 80%)
+Traffic Deltas (bytes): {'VoIP': 0, 'Video': 0, 'HTTP': 0}
+Hold Timers           : {'VoIP': 0, 'Video': 0, 'HTTP': 0}
+Active Classes        : []
+Excess Bandwidth: 11.00 Mbps
+Response Time (compute) : 1.81 ms
+Response Time (e2e/proposal target 300-500ms): 1003.38 ms
+======================================================================
+
+127.0.0.1 - - [11/May/2026 21:18:35] "GET /api/dashboard/overview HTTP/1.1" 200 -
+======================================================================
+ADAPTIVE QoS BANDWIDTH ADJUSTMENT [v2]
+======================================================================
+Adaptive Bandwidth Detected: 10.00 Mbps
+  VoIP=0.00M  Video=0.00M  HTTP=0.00M
+Utilisasi jaringan: 0.0% (threshold 80%)
+Traffic Deltas (bytes): {'VoIP': 0, 'Video': 0, 'HTTP': 0}
+Hold Timers           : {'VoIP': 0, 'Video': 0, 'HTTP': 0}
+Active Classes        : []
+Excess Bandwidth: 11.00 Mbps
+Response Time (compute) : 1.91 ms
+Response Time (e2e/proposal target 300-500ms): 1003.32 ms
+======================================================================
+
+127.0.0.1 - - [11/May/2026 21:18:37] "GET /api/dashboard/overview HTTP/1.1" 200 -
+======================================================================
+ADAPTIVE QoS BANDWIDTH ADJUSTMENT [v2]
+======================================================================
+Adaptive Bandwidth Detected: 10.00 Mbps
+  VoIP=0.00M  Video=0.00M  HTTP=0.00M
+Utilisasi jaringan: 0.0% (threshold 80%)
+Traffic Deltas (bytes): {'VoIP': 0, 'Video': 0, 'HTTP': 0}
+Hold Timers           : {'VoIP': 0, 'Video': 0, 'HTTP': 0}
+Active Classes        : []
+Excess Bandwidth: 11.00 Mbps
+Response Time (compute) : 1.54 ms
+Response Time (e2e/proposal target 300-500ms): 1002.90 ms
+======================================================================
+
+127.0.0.1 - - [11/May/2026 21:18:39] "GET /api/dashboard/overview HTTP/1.1" 200 -
+======================================================================
+ADAPTIVE QoS BANDWIDTH ADJUSTMENT [v2]
+======================================================================
+Adaptive Bandwidth Detected: 10.00 Mbps
+  VoIP=0.00M  Video=0.00M  HTTP=0.00M
+Utilisasi jaringan: 0.0% (threshold 80%)
+Traffic Deltas (bytes): {'VoIP': 0, 'Video': 0, 'HTTP': 0}
+Hold Timers           : {'VoIP': 0, 'Video': 0, 'HTTP': 0}
+Active Classes        : []
+Excess Bandwidth: 11.00 Mbps
+Response Time (compute) : 0.43 ms
+Response Time (e2e/proposal target 300-500ms): 1001.82 ms
+======================================================================
+
+127.0.0.1 - - [11/May/2026 21:18:42] "GET /api/dashboard/overview HTTP/1.1" 200 -
+======================================================================
+ADAPTIVE QoS BANDWIDTH ADJUSTMENT [v2]
+======================================================================
+Adaptive Bandwidth Detected: 10.00 Mbps
+  VoIP=0.00M  Video=0.00M  HTTP=0.00M
+Utilisasi jaringan: 0.0% (threshold 80%)
+Traffic Deltas (bytes): {'VoIP': 0, 'Video': 0, 'HTTP': 0}
+Hold Timers           : {'VoIP': 0, 'Video': 0, 'HTTP': 0}
+Active Classes        : []
+Excess Bandwidth: 11.00 Mbps
+Response Time (compute) : 0.58 ms
+Response Time (e2e/proposal target 300-500ms): 1002.08 ms
+======================================================================
+
+127.0.0.1 - - [11/May/2026 21:18:44] "GET /api/dashboard/overview HTTP/1.1" 200 -
+======================================================================
+ADAPTIVE QoS BANDWIDTH ADJUSTMENT [v2]
+======================================================================
+Adaptive Bandwidth Detected: 10.00 Mbps
+  VoIP=0.00M  Video=0.00M  HTTP=0.00M
+Utilisasi jaringan: 0.0% (threshold 80%)
+Traffic Deltas (bytes): {'VoIP': 0, 'Video': 0, 'HTTP': 0}
+Hold Timers           : {'VoIP': 0, 'Video': 0, 'HTTP': 0}
+Active Classes        : []
+Excess Bandwidth: 11.00 Mbps
+Response Time (compute) : 1.90 ms
+Response Time (e2e/proposal target 300-500ms): 1003.38 ms
+======================================================================
+
+127.0.0.1 - - [11/May/2026 21:18:46] "GET /api/dashboard/overview HTTP/1.1" 200 -
+======================================================================
+ADAPTIVE QoS BANDWIDTH ADJUSTMENT [v2]
+======================================================================
+Adaptive Bandwidth Detected: 10.00 Mbps
+  VoIP=0.00M  Video=0.00M  HTTP=0.00M
+Utilisasi jaringan: 0.0% (threshold 80%)
+Traffic Deltas (bytes): {'VoIP': 0, 'Video': 0, 'HTTP': 0}
+Hold Timers           : {'VoIP': 0, 'Video': 0, 'HTTP': 0}
+Active Classes        : []
+Excess Bandwidth: 11.00 Mbps
+Response Time (compute) : 0.80 ms
+Response Time (e2e/proposal target 300-500ms): 1001.94 ms
+======================================================================
+
+127.0.0.1 - - [11/May/2026 21:18:48] "GET /api/dashboard/overview HTTP/1.1" 200 -
+======================================================================
+ADAPTIVE QoS BANDWIDTH ADJUSTMENT [v2]
+======================================================================
+Adaptive Bandwidth Detected: 10.00 Mbps
+  VoIP=0.00M  Video=0.00M  HTTP=0.00M
+Utilisasi jaringan: 0.0% (threshold 80%)
+Traffic Deltas (bytes): {'VoIP': 0, 'Video': 0, 'HTTP': 0}
+Hold Timers           : {'VoIP': 0, 'Video': 0, 'HTTP': 0}
+Active Classes        : []
+Excess Bandwidth: 11.00 Mbps
+Response Time (compute) : 1.37 ms
+Response Time (e2e/proposal target 300-500ms): 1002.58 ms
+======================================================================
+
+127.0.0.1 - - [11/May/2026 21:18:50] "GET /api/dashboard/overview HTTP/1.1" 200 -
+======================================================================
+ADAPTIVE QoS BANDWIDTH ADJUSTMENT [v2]
+======================================================================
+Adaptive Bandwidth Detected: 10.00 Mbps
+  VoIP=0.00M  Video=0.00M  HTTP=0.00M
+Utilisasi jaringan: 0.0% (threshold 80%)
+Traffic Deltas (bytes): {'VoIP': 0, 'Video': 0, 'HTTP': 0}
+Hold Timers           : {'VoIP': 0, 'Video': 0, 'HTTP': 0}
+Active Classes        : []
+Excess Bandwidth: 11.00 Mbps
+Response Time (compute) : 1.12 ms
+Response Time (e2e/proposal target 300-500ms): 1001.90 ms
+======================================================================
+
+127.0.0.1 - - [11/May/2026 21:18:52] "GET /api/dashboard/overview HTTP/1.1" 200 -
+======================================================================
+ADAPTIVE QoS BANDWIDTH ADJUSTMENT [v2]
+======================================================================
+Adaptive Bandwidth Detected: 10.00 Mbps
+  VoIP=0.00M  Video=0.00M  HTTP=0.00M
+Utilisasi jaringan: 0.0% (threshold 80%)
+Traffic Deltas (bytes): {'VoIP': 0, 'Video': 0, 'HTTP': 0}
+Hold Timers           : {'VoIP': 0, 'Video': 0, 'HTTP': 0}
+Active Classes        : []
+Excess Bandwidth: 11.00 Mbps
+Response Time (compute) : 1.35 ms
+Response Time (e2e/proposal target 300-500ms): 1002.55 ms
+======================================================================
+
+127.0.0.1 - - [11/May/2026 21:18:54] "GET /api/dashboard/overview HTTP/1.1" 200 -
+======================================================================
+ADAPTIVE QoS BANDWIDTH ADJUSTMENT [v2]
+======================================================================
+Adaptive Bandwidth Detected: 10.00 Mbps
+  VoIP=0.00M  Video=0.00M  HTTP=0.00M
+Utilisasi jaringan: 0.0% (threshold 80%)
+Traffic Deltas (bytes): {'VoIP': 0, 'Video': 0, 'HTTP': 0}
+Hold Timers           : {'VoIP': 0, 'Video': 0, 'HTTP': 0}
+Active Classes        : []
+Excess Bandwidth: 11.00 Mbps
+Response Time (compute) : 0.40 ms
+Response Time (e2e/proposal target 300-500ms): 1000.94 ms
+======================================================================
+
+127.0.0.1 - - [11/May/2026 21:18:56] "GET /api/dashboard/overview HTTP/1.1" 200 -
+======================================================================
+ADAPTIVE QoS BANDWIDTH ADJUSTMENT [v2]
+======================================================================
+Adaptive Bandwidth Detected: 10.00 Mbps
+  VoIP=0.00M  Video=0.00M  HTTP=0.00M
+Utilisasi jaringan: 0.0% (threshold 80%)
+Traffic Deltas (bytes): {'VoIP': 0, 'Video': 0, 'HTTP': 0}
+Hold Timers           : {'VoIP': 0, 'Video': 0, 'HTTP': 0}
+Active Classes        : []
+Excess Bandwidth: 11.00 Mbps
+Response Time (compute) : 1.73 ms
+Response Time (e2e/proposal target 300-500ms): 1002.78 ms
+======================================================================
+
+127.0.0.1 - - [11/May/2026 21:18:58] "GET /api/dashboard/overview HTTP/1.1" 200 -
+======================================================================
+ADAPTIVE QoS BANDWIDTH ADJUSTMENT [v2]
+======================================================================
+Adaptive Bandwidth Detected: 10.00 Mbps
+  VoIP=0.00M  Video=0.00M  HTTP=0.00M
+Utilisasi jaringan: 0.0% (threshold 80%)
+Traffic Deltas (bytes): {'VoIP': 0, 'Video': 0, 'HTTP': 0}
+Hold Timers           : {'VoIP': 0, 'Video': 0, 'HTTP': 0}
+Active Classes        : []
+Excess Bandwidth: 11.00 Mbps
+Response Time (compute) : 2.27 ms
+Response Time (e2e/proposal target 300-500ms): 1003.89 ms
+======================================================================
+
+127.0.0.1 - - [11/May/2026 21:19:00] "GET /api/dashboard/overview HTTP/1.1" 200 -
+======================================================================
+ADAPTIVE QoS BANDWIDTH ADJUSTMENT [v2]
+======================================================================
+Adaptive Bandwidth Detected: 10.00 Mbps
+  VoIP=0.00M  Video=0.00M  HTTP=0.00M
+Utilisasi jaringan: 0.0% (threshold 80%)
+Traffic Deltas (bytes): {'VoIP': 0, 'Video': 0, 'HTTP': 0}
+Hold Timers           : {'VoIP': 0, 'Video': 0, 'HTTP': 0}
+Active Classes        : []
+Excess Bandwidth: 11.00 Mbps
+Response Time (compute) : 2.13 ms
+Response Time (e2e/proposal target 300-500ms): 1003.78 ms
+======================================================================
+
+127.0.0.1 - - [11/May/2026 21:19:02] "GET /api/dashboard/overview HTTP/1.1" 200 -
+======================================================================
+ADAPTIVE QoS BANDWIDTH ADJUSTMENT [v2]
+======================================================================
+Adaptive Bandwidth Detected: 10.00 Mbps
+  VoIP=0.00M  Video=0.00M  HTTP=0.00M
+Utilisasi jaringan: 0.0% (threshold 80%)
+Traffic Deltas (bytes): {'VoIP': 0, 'Video': 0, 'HTTP': 0}
+Hold Timers           : {'VoIP': 0, 'Video': 0, 'HTTP': 0}
+Active Classes        : []
+Excess Bandwidth: 11.00 Mbps
+Response Time (compute) : 1.27 ms
+Response Time (e2e/proposal target 300-500ms): 1002.46 ms
+======================================================================
+
+127.0.0.1 - - [11/May/2026 21:19:04] "GET /api/dashboard/overview HTTP/1.1" 200 -
+======================================================================
+ADAPTIVE QoS BANDWIDTH ADJUSTMENT [v2]
+======================================================================
+Adaptive Bandwidth Detected: 10.00 Mbps
+  VoIP=0.00M  Video=0.00M  HTTP=0.00M
+Utilisasi jaringan: 0.0% (threshold 80%)
+Traffic Deltas (bytes): {'VoIP': 0, 'Video': 0, 'HTTP': 0}
+Hold Timers           : {'VoIP': 0, 'Video': 0, 'HTTP': 0}
+Active Classes        : []
+Excess Bandwidth: 11.00 Mbps
+Response Time (compute) : 2.29 ms
+Response Time (e2e/proposal target 300-500ms): 1003.12 ms
+======================================================================
+
+127.0.0.1 - - [11/May/2026 21:19:06] "GET /api/dashboard/overview HTTP/1.1" 200 -
+======================================================================
+ADAPTIVE QoS BANDWIDTH ADJUSTMENT [v2]
+======================================================================
+Adaptive Bandwidth Detected: 10.00 Mbps
+  VoIP=0.00M  Video=0.00M  HTTP=0.00M
+Utilisasi jaringan: 0.0% (threshold 80%)
+Traffic Deltas (bytes): {'VoIP': 0, 'Video': 0, 'HTTP': 0}
+Hold Timers           : {'VoIP': 0, 'Video': 0, 'HTTP': 0}
+Active Classes        : []
+Excess Bandwidth: 11.00 Mbps
+Response Time (compute) : 0.65 ms
+Response Time (e2e/proposal target 300-500ms): 1001.94 ms
+======================================================================
+
+Unregister datapath: DPID=1
+127.0.0.1 - - [11/May/2026 21:19:08] "GET /api/dashboard/overview HTTP/1.1" 200 -
+127.0.0.1 - - [11/May/2026 21:19:10] "GET /api/dashboard/overview HTTP/1.1" 200 -
+127.0.0.1 - - [11/May/2026 21:19:12] "GET /api/dashboard/overview HTTP/1.1" 200 -
+127.0.0.1 - - [11/May/2026 21:19:14] "GET /api/dashboard/overview HTTP/1.1" 200 -
+127.0.0.1 - - [11/May/2026 21:19:16] "GET /api/dashboard/overview HTTP/1.1" 200 -
+127.0.0.1 - - [11/May/2026 21:19:19] "GET /api/dashboard/overview HTTP/1.1" 200 -
+127.0.0.1 - - [11/May/2026 21:19:21] "GET /api/dashboard/overview HTTP/1.1" 200 -
+127.0.0.1 - - [11/May/2026 21:19:23] "GET /api/dashboard/overview HTTP/1.1" 200 -

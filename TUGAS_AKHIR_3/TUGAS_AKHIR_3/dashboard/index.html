@@ -1,0 +1,924 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SDWN QoS Dashboard</title>
+<script src="https://cdn.plot.ly/plotly-2.27.0.min.js"></script>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { box-sizing:border-box; margin:0; padding:0; }
+:root {
+  --bg:#ffffff; --card:#f8f9fa; --border:#d0d7de; --border2:#c9d1d9;
+  --text:#111827; --muted:#6b7280; --dim:#9ca3af;
+  --mono:'IBM Plex Mono',monospace; --sans:'IBM Plex Sans',sans-serif;
+}
+body { background:var(--bg); color:var(--text); font-family:var(--sans); font-size:14px; line-height:1.5; }
+.page { max-width:1280px; margin:0 auto; padding:24px 20px; }
+
+/* TOPBAR */
+.topbar { display:flex; align-items:center; justify-content:space-between; padding-bottom:20px; border-bottom:1px solid var(--border); margin-bottom:24px; gap:16px; flex-wrap:wrap; }
+.topbar-title { font-size:18px; font-weight:700; }
+.topbar-title small { display:block; font-size:12px; font-weight:400; color:var(--muted); margin-top:2px; font-family:var(--mono); }
+.topbar-right { display:flex; align-items:center; gap:12px; flex-wrap:wrap; }
+.pill { display:inline-flex; align-items:center; gap:6px; padding:4px 12px; border-radius:20px; font-family:var(--mono); font-size:11px; font-weight:600; border:1px solid; }
+.pill-green { color:#3fb950; border-color:#238636; background:rgba(35,134,54,.1); }
+.pill-red   { color:#f85149; border-color:#da3633; background:rgba(218,54,51,.1); }
+.dot { width:6px; height:6px; border-radius:50%; background:currentColor; animation:blink 1.6s ease-in-out infinite; }
+@keyframes blink { 0%,100%{opacity:1} 50%{opacity:.3} }
+.ttime { font-family:var(--mono); font-size:11px; color:var(--muted); }
+
+/* STAT ROW */
+.stat-row { display:grid; grid-template-columns:repeat(4,1fr); gap:12px; margin-bottom:20px; }
+.stat-card { background:var(--card); border:1px solid var(--border); border-radius:8px; padding:16px 18px; }
+.stat-label { font-size:11px; font-weight:600; color:var(--muted); text-transform:uppercase; letter-spacing:.06em; margin-bottom:8px; }
+.stat-val { font-size:28px; font-weight:700; line-height:1; }
+.stat-unit { font-size:12px; color:var(--muted); margin-top:4px; font-family:var(--mono); }
+
+/* GRID */
+.row2 { display:grid; grid-template-columns:1fr 1fr; gap:16px; margin-bottom:16px; }
+
+/* CARD */
+.card { background:var(--card); border:1px solid var(--border); border-radius:8px; overflow:hidden; margin-bottom:16px; }
+.card:last-of-type { margin-bottom:0; }
+.card-head { display:flex; align-items:center; justify-content:space-between; padding:12px 16px; border-bottom:1px solid var(--border); }
+.card-title { font-size:13px; font-weight:600; }
+.card-body { background:var(--bg); }
+.tag { font-family:var(--mono); font-size:10px; font-weight:600; padding:2px 8px; border-radius:4px; border:1px solid; }
+.tag-green  { color:#3fb950; border-color:#238636; background:rgba(35,134,54,.1); }
+.tag-blue   { color:#58a6ff; border-color:#1f6feb; background:rgba(31,111,235,.1); }
+.tag-red    { color:#f85149; border-color:#da3633; background:rgba(218,54,51,.1); }
+.tag-gray   { color:var(--muted); border-color:var(--border2); background:rgba(255,255,255,.04); }
+
+/* WFQ bars */
+.wfq-row { display:flex; align-items:center; gap:10px; margin-bottom:10px; }
+.wfq-row:last-child { margin-bottom:0; }
+.wfq-name { font-family:var(--mono); font-size:11px; font-weight:600; width:40px; flex-shrink:0; }
+.wfq-track { flex:1; height:6px; background:var(--border); border-radius:3px; overflow:hidden; }
+.wfq-fill { height:100%; border-radius:3px; transition:width .5s ease; }
+.wfq-val { font-family:var(--mono); font-size:11px; font-weight:600; width:72px; text-align:right; flex-shrink:0; }
+
+/* METER */
+.meter-item { display:flex; align-items:center; justify-content:space-between; padding:12px 16px; border-bottom:1px solid var(--border); }
+.meter-item:last-child { border-bottom:none; }
+.meter-left { display:flex; align-items:center; gap:10px; }
+.meter-dot { width:8px; height:8px; border-radius:50%; flex-shrink:0; }
+.meter-name { font-size:12px; font-weight:600; }
+.meter-sub { font-family:var(--mono); font-size:10px; color:var(--muted); margin-top:2px; }
+.meter-right { text-align:right; }
+.meter-mbps { font-family:var(--mono); font-size:13px; font-weight:600; }
+.meter-flows { font-family:var(--mono); font-size:10px; color:var(--muted); margin-top:2px; }
+
+/* SECURITY — TAD */
+.threat-row { display:flex; align-items:center; justify-content:space-between; padding:12px 16px; border-bottom:1px solid var(--border); }
+.threat-row:last-child { border-bottom:none; }
+.threat-left { flex:1; }
+.threat-name { font-size:12px; font-weight:600; }
+.threat-thresh { font-family:var(--mono); font-size:10px; color:var(--muted); margin-top:2px; }
+.threat-mid { flex:1; padding:0 16px; }
+.threat-bar-track { height:4px; background:var(--border); border-radius:2px; overflow:hidden; margin-top:4px; }
+.threat-bar-fill { height:100%; border-radius:2px; transition:width .4s ease; }
+.threat-rate { font-family:var(--mono); font-size:10px; color:var(--muted); }
+.threat-right { text-align:right; min-width:100px; }
+.threat-count { font-family:var(--mono); font-size:22px; font-weight:700; line-height:1; }
+.st-ok  { font-family:var(--mono); font-size:10px; color:#3fb950; margin-top:2px; }
+.st-bad { font-family:var(--mono); font-size:10px; color:#f85149; font-weight:700; margin-top:2px; }
+.sec-summary { display:flex; gap:10px; padding:12px 16px; background:rgba(0,0,0,.02); border-top:1px solid var(--border); }
+.sec-sum { flex:1; padding:10px 14px; background:var(--card); border:1px solid var(--border); border-radius:6px; display:flex; justify-content:space-between; align-items:center; }
+.sec-sum-lbl { font-size:11px; color:var(--muted); }
+.sec-sum-val { font-family:var(--mono); font-size:16px; font-weight:700; }
+
+/* BLOCKED IPs TABLE */
+.blk-table { width:100%; border-collapse:collapse; }
+.blk-table thead tr { border-bottom:1px solid var(--border); }
+.blk-table th { padding:8px 14px; text-align:left; font-family:var(--mono); font-size:10px; font-weight:600; color:var(--muted); text-transform:uppercase; letter-spacing:.07em; white-space:nowrap; }
+.blk-table th.r { text-align:right; }
+.blk-table tbody tr { border-bottom:1px solid var(--border); transition:background .1s; }
+.blk-table tbody tr:last-child { border-bottom:none; }
+.blk-table tbody tr:hover { background:rgba(0,0,0,.02); }
+.blk-table td { padding:10px 14px; font-family:var(--mono); font-size:11px; }
+.blk-ip-cell { color:#58a6ff; font-weight:600; }
+.blk-type-badge { display:inline-block; padding:2px 7px; border-radius:4px; font-size:10px; font-weight:700; border:1px solid; }
+.blk-icmp { color:#f85149; border-color:rgba(218,54,51,.4); background:rgba(218,54,51,.08); }
+.blk-syn  { color:#d29922; border-color:rgba(158,106,3,.4);  background:rgba(158,106,3,.08); }
+.blk-scan { color:#58a6ff; border-color:rgba(31,111,235,.4); background:rgba(31,111,235,.08); }
+.blk-unk  { color:var(--muted); border-color:var(--border2); background:rgba(0,0,0,.03); }
+.cd-wrap { min-width:120px; }
+.cd-bar-track { height:3px; background:var(--border); border-radius:2px; overflow:hidden; margin-top:4px; }
+.cd-bar-fill { height:100%; border-radius:2px; transition:width 1s linear; }
+.cd-text { font-family:var(--mono); font-size:10px; }
+.cd-active  { color:#d29922; }
+.cd-expired { color:#3fb950; }
+.btn-unblock-inline { font-family:var(--mono); font-size:10px; font-weight:700; padding:4px 12px; border-radius:5px; border:1px solid #238636; background:rgba(35,134,54,.1); color:#3fb950; cursor:pointer; transition:all .15s; white-space:nowrap; }
+.btn-unblock-inline:hover { background:rgba(35,134,54,.22); }
+.btn-unblock-inline:disabled { opacity:.45; cursor:not-allowed; }
+.btn-unblocking { color:var(--muted); border-color:var(--border2); background:transparent; }
+
+/* MITIGATION LOG */
+.log-entry { display:flex; align-items:flex-start; gap:10px; padding:9px 14px; border-bottom:1px solid var(--border); }
+.log-entry:last-child { border-bottom:none; }
+.log-time { font-family:var(--mono); font-size:10px; color:var(--muted); flex-shrink:0; padding-top:1px; width:68px; }
+.log-badge { font-family:var(--mono); font-size:10px; font-weight:700; padding:1px 6px; border-radius:3px; flex-shrink:0; }
+.log-icmp { color:#f85149; background:rgba(218,54,51,.1); border:1px solid rgba(218,54,51,.3); }
+.log-syn  { color:#d29922; background:rgba(158,106,3,.1);  border:1px solid rgba(158,106,3,.3); }
+.log-scan { color:#58a6ff; background:rgba(31,111,235,.1); border:1px solid rgba(31,111,235,.3); }
+.log-blk  { color:var(--muted); background:rgba(0,0,0,.04); border:1px solid var(--border2); }
+.log-msg { flex:1; font-family:var(--mono); font-size:11px; color:var(--text); }
+.log-ip { color:#58a6ff; }
+
+/* FLOW TABLE */
+.tbl-wrap { overflow-x:auto; }
+table.flow-tbl { width:100%; border-collapse:collapse; }
+table.flow-tbl thead tr { border-bottom:1px solid var(--border); }
+table.flow-tbl th { padding:8px 12px; text-align:left; font-family:var(--mono); font-size:10px; font-weight:600; color:var(--muted); text-transform:uppercase; letter-spacing:.08em; white-space:nowrap; }
+table.flow-tbl th.r, table.flow-tbl td.r { text-align:right; }
+table.flow-tbl tbody tr { border-bottom:1px solid rgba(200,210,220,.5); transition:background .12s; cursor:pointer; }
+table.flow-tbl tbody tr:hover { background:rgba(0,0,0,.025); }
+table.flow-tbl tbody tr:last-child { border-bottom:none; }
+table.flow-tbl td { padding:9px 12px; font-family:var(--mono); font-size:11px; }
+td.c-muted { color:var(--muted); }
+td.c-accent { color:#d29922; font-weight:600; }
+td.c-rate   { color:#3fb950; font-weight:600; }
+.cls { display:inline-block; padding:2px 7px; border-radius:4px; font-size:10px; font-weight:700; border:1px solid; }
+.cls-voip  { color:#3fb950; border-color:#238636; background:rgba(35,134,54,.12); }
+.cls-video { color:#58a6ff; border-color:#1f6feb; background:rgba(31,111,235,.12); }
+.cls-http  { color:#d29922; border-color:#9e6a03; background:rgba(158,106,3,.12); }
+.cls-x     { color:var(--muted); border-color:var(--border2); background:rgba(0,0,0,.03); }
+
+/* FOOTER */
+.footer { margin-top:28px; padding-top:16px; border-top:1px solid var(--border); display:flex; justify-content:space-between; font-family:var(--mono); font-size:11px; color:var(--dim); flex-wrap:wrap; gap:8px; }
+
+/* FLOW MODAL */
+#modal { display:none; position:fixed; inset:0; z-index:100; background:rgba(1,4,9,.75); backdrop-filter:blur(4px); }
+.modal-inner { background:var(--card); border:1px solid var(--border2); border-radius:10px; max-width:580px; width:92%; margin:80px auto; overflow:hidden; box-shadow:0 24px 64px rgba(0,0,0,.5); }
+.modal-head { padding:14px 18px; border-bottom:1px solid var(--border); display:flex; justify-content:space-between; align-items:center; }
+.modal-ttl { font-size:14px; font-weight:700; }
+.modal-sub { font-family:var(--mono); font-size:10px; color:var(--muted); margin-top:2px; }
+.modal-close { background:rgba(0,0,0,.04); border:1px solid var(--border2); color:var(--muted); width:28px; height:28px; border-radius:6px; cursor:pointer; font-size:16px; display:flex; align-items:center; justify-content:center; transition:all .15s; }
+.modal-close:hover { background:rgba(218,54,51,.15); color:#f85149; border-color:#da3633; }
+.modal-body { background:var(--bg); }
+.modal-foot { padding:10px 18px; border-top:1px solid var(--border); font-family:var(--mono); font-size:10px; color:var(--dim); }
+
+/* SPIN */
+.spin { display:inline-block; width:14px; height:14px; border:2px solid var(--border2); border-top-color:#58a6ff; border-radius:50%; animation:spin .7s linear infinite; }
+@keyframes spin { to { transform:rotate(360deg); } }
+
+@media (max-width:768px) {
+  .row2 { grid-template-columns:1fr; }
+  .stat-row { grid-template-columns:repeat(2,1fr); }
+  .threat-mid { display:none; }
+}
+</style>
+</head>
+<body>
+<div class="page">
+
+<!-- TOPBAR -->
+<div class="topbar">
+  <div class="topbar-title">
+    SDWN QoS Dashboard
+  </div>
+  <div class="topbar-right">
+    <div id="status-pill" class="pill pill-red"><div class="dot"></div>Offline</div>
+    <div class="ttime">DPID: <span id="dpid-val" style="color:#58a6ff">—</span></div>
+    <div class="ttime">Updated: <span id="last-update">—</span></div>
+  </div>
+</div>
+
+<!-- STAT CARDS -->
+<div class="stat-row">
+  <div class="stat-card">
+    <div class="stat-label">Switches</div>
+    <div id="s-sw" class="stat-val"><div class="spin"></div></div>
+    <div class="stat-unit">connected</div>
+  </div>
+  <div class="stat-card">
+    <div class="stat-label">Detected Bandwidth</div>
+    <div id="s-bw" class="stat-val"><div class="spin"></div></div>
+    <div class="stat-unit">Mbps (estimated)</div>
+  </div>
+  <div class="stat-card">
+    <div class="stat-label">Blocked IPs</div>
+    <div id="s-bl" class="stat-val"><div class="spin"></div></div>
+    <div class="stat-unit">mitigated</div>
+  </div>
+</div>
+
+<!-- WFQ + THROUGHPUT -->
+<div class="row2">
+  <div class="card">
+    <div class="card-head">
+      <span class="card-title">WFQ Bandwidth Allocation</span>
+      <span class="tag tag-green">Adaptive</span>
+    </div>
+    <div class="card-body" style="padding:16px">
+      <div id="bar-chart" style="width:100%;height:200px"></div>
+      <div style="margin-top:14px">
+        <div class="wfq-row">
+          <span class="wfq-name" style="color:#3fb950">VoIP</span>
+          <div class="wfq-track"><div id="wq-v" class="wfq-fill" style="background:#2ea043;width:30%"></div></div>
+          <span id="wv-val" class="wfq-val" style="color:#3fb950">—</span>
+        </div>
+        <div class="wfq-row">
+          <span class="wfq-name" style="color:#58a6ff">Video</span>
+          <div class="wfq-track"><div id="wq-vi" class="wfq-fill" style="background:#1f6feb;width:45%"></div></div>
+          <span id="wvi-val" class="wfq-val" style="color:#58a6ff">—</span>
+        </div>
+        <div class="wfq-row">
+          <span class="wfq-name" style="color:#d29922">HTTP</span>
+          <div class="wfq-track"><div id="wq-h" class="wfq-fill" style="background:#e09000;width:25%"></div></div>
+          <span id="wh-val" class="wfq-val" style="color:#d29922">—</span>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="card">
+    <div class="card-head">
+      <span class="card-title">Real-time Throughput</span>
+      <span class="tag tag-blue">Live · 2s</span>
+    </div>
+    <div class="card-body" style="padding:12px 10px 10px">
+      <div id="line-chart" style="width:100%;height:280px"></div>
+    </div>
+  </div>
+</div>
+
+<!-- METERS + DBA ADJUSTMENTS -->
+<div class="row2">
+  <div class="card">
+    <div class="card-head">
+      <span class="card-title">OpenFlow Meters</span>
+      <span class="tag tag-gray">Byte Rate · Flows</span>
+    </div>
+    <div class="card-body">
+      <div class="meter-item">
+        <div class="meter-left">
+          <div class="meter-dot" style="background:#2ea043"></div>
+          <div><div class="meter-name">Meter 1 — VoIP</div><div id="m1-sub" class="meter-sub">—</div></div>
+        </div>
+        <div class="meter-right">
+          <div id="m1-mbps" class="meter-mbps" style="color:#3fb950">—</div>
+          <div id="m1-flows" class="meter-flows">—</div>
+        </div>
+      </div>
+      <div class="meter-item">
+        <div class="meter-left">
+          <div class="meter-dot" style="background:#1f6feb"></div>
+          <div><div class="meter-name">Meter 2 — Video</div><div id="m2-sub" class="meter-sub">—</div></div>
+        </div>
+        <div class="meter-right">
+          <div id="m2-mbps" class="meter-mbps" style="color:#58a6ff">—</div>
+          <div id="m2-flows" class="meter-flows">—</div>
+        </div>
+      </div>
+      <div class="meter-item">
+        <div class="meter-left">
+          <div class="meter-dot" style="background:#e09000"></div>
+          <div><div class="meter-name">Meter 3 — HTTP</div><div id="m3-sub" class="meter-sub">—</div></div>
+        </div>
+        <div class="meter-right">
+          <div id="m3-mbps" class="meter-mbps" style="color:#d29922">—</div>
+          <div id="m3-flows" class="meter-flows">—</div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="card">
+    <div class="card-head">
+      <span class="card-title">DBA Adjustments</span>
+      <span class="tag tag-gray">Controller Cycles</span>
+    </div>
+    <div class="card-body" style="padding:24px 20px">
+      <div style="display:flex;align-items:center;gap:20px">
+        <div style="flex:1;text-align:center">
+          <div id="dba-adj" style="font-family:var(--mono);font-size:48px;font-weight:700;color:#d29922;line-height:1">—</div>
+          <div style="font-family:var(--mono);font-size:11px;color:var(--muted);margin-top:6px">total adjustments</div>
+        </div>
+        <div style="flex:1;display:flex;flex-direction:column;gap:10px">
+          <div style="padding:10px 14px;background:var(--card);border:1px solid var(--border);border-radius:6px">
+            <div style="font-size:10px;color:var(--muted);text-transform:uppercase;letter-spacing:.05em">Polling Interval</div>
+            <div style="font-family:var(--mono);font-size:14px;font-weight:600;margin-top:2px">2 s</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- TRAFFIC ANOMALY DETECTION -->
+<div class="card">
+  <div class="card-head">
+    <span class="card-title">Traffic Anomaly Detection</span>
+    <span class="tag tag-red">ICMP · SYN · Port Scan</span>
+  </div>
+  <div class="card-body">
+    <div class="threat-row">
+      <div class="threat-left">
+        <div class="threat-name">ICMP Flood</div>
+        <div class="threat-thresh">Threshold: 100 pkt/s</div>
+      </div>
+      <div class="threat-mid">
+        <div id="icmp-rate" class="threat-rate">0 pkt/s</div>
+        <div class="threat-bar-track"><div id="icmp-bar" class="threat-bar-fill" style="width:0%;background:#da3633"></div></div>
+      </div>
+      <div class="threat-right">
+        <div id="icmp-n" class="threat-count">0</div>
+        <div id="icmp-st" class="st-ok">Normal</div>
+      </div>
+    </div>
+    <div class="threat-row">
+      <div class="threat-left">
+        <div class="threat-name">SYN Flood</div>
+        <div class="threat-thresh">Threshold: 50 SYN/s</div>
+      </div>
+      <div class="threat-mid">
+        <div id="syn-rate" class="threat-rate">0 SYN/s</div>
+        <div class="threat-bar-track"><div id="syn-bar" class="threat-bar-fill" style="width:0%;background:#d29922"></div></div>
+      </div>
+      <div class="threat-right">
+        <div id="syn-n" class="threat-count">0</div>
+        <div id="syn-st" class="st-ok">Normal</div>
+      </div>
+    </div>
+    <div class="threat-row">
+      <div class="threat-left">
+        <div class="threat-name">Port Scan</div>
+        <div class="threat-thresh">Threshold: 10 unique ports</div>
+      </div>
+      <div class="threat-mid">
+        <div id="scan-rate" class="threat-rate">0 ports</div>
+        <div class="threat-bar-track"><div id="scan-bar" class="threat-bar-fill" style="width:0%;background:#58a6ff"></div></div>
+      </div>
+      <div class="threat-right">
+        <div id="scan-n" class="threat-count">0</div>
+        <div id="scan-st" class="st-ok">Normal</div>
+      </div>
+    </div>
+    <div class="sec-summary">
+      <div class="sec-sum"><span class="sec-sum-lbl">Blocked IPs</span><span id="sec-bl" class="sec-sum-val" style="color:#f85149">0</span></div>
+      <div class="sec-sum"><span class="sec-sum-lbl">Mitigation Events</span><span id="sec-mt" class="sec-sum-val" style="color:#d29922">0</span></div>
+    </div>
+  </div>
+</div>
+
+<!-- BLOCKED IP MANAGEMENT -->
+<div class="card">
+  <div class="card-head">
+    <span class="card-title">Blocked IP Management</span>
+    <span id="blk-badge" class="tag tag-gray">0 blocked</span>
+  </div>
+  <div class="card-body" style="padding:0">
+    <div id="blocked-ip-list">
+      <div style="padding:20px;text-align:center;font-family:var(--mono);font-size:11px;color:var(--muted)">Tidak ada IP yang diblokir.</div>
+    </div>
+  </div>
+</div>
+
+<!-- MITIGATION EVENT LOG -->
+<div class="card">
+  <div class="card-head">
+    <span class="card-title">Mitigation Event Log</span>
+    <span id="log-badge" class="tag tag-gray">0 events</span>
+  </div>
+  <div class="card-body" style="padding:0">
+    <div id="mitigation-log" style="max-height:200px;overflow-y:auto">
+      <div style="padding:20px;text-align:center;font-family:var(--mono);font-size:11px;color:var(--muted)">Belum ada event mitigasi.</div>
+    </div>
+  </div>
+</div>
+
+<!-- FLOW STATISTICS -->
+<div class="card">
+  <div class="card-head">
+    <span class="card-title">Flow Statistics</span>
+    <span id="flow-badge" class="tag tag-gray">— entries</span>
+  </div>
+  <div class="tbl-wrap">
+    <table class="flow-tbl">
+      <thead><tr>
+        <th>Port</th><th>Class</th>
+        <th class="r">Packets</th><th class="r">Bytes</th>
+      </tr></thead>
+      <tbody id="flow-tbody">
+        <tr><td colspan="4" style="text-align:center;padding:20px;color:var(--muted)">
+          <div class="spin" style="margin:0 auto 6px"></div>Loading...
+        </td></tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<div class="footer">
+  <span>SDWN QoS Controller v1.1 · Ryu · OpenFlow 1.3 · OVS · Raspberry Pi 4B</span>
+  <span>Auto-refresh 2s · Tugas Akhir Politeknik Negeri Bandung © 2026</span>
+</div>
+</div>
+
+<!-- FLOW DETAIL MODAL -->
+<div id="modal" onclick="if(event.target===this)this.style.display='none'">
+  <div class="modal-inner">
+    <div class="modal-head">
+      <div><div id="modal-ttl" class="modal-ttl"></div><div id="modal-sub" class="modal-sub"></div></div>
+      <button class="modal-close" onclick="document.getElementById('modal').style.display='none'">×</button>
+    </div>
+    <div class="modal-body">
+      <table style="width:100%;border-collapse:collapse">
+        <thead><tr style="border-bottom:1px solid var(--border)">
+          <th style="padding:7px 10px;font-family:var(--mono);font-size:10px;color:var(--muted);text-transform:uppercase">#</th>
+          <th style="padding:7px 10px;font-family:var(--mono);font-size:10px;color:var(--muted);text-transform:uppercase;text-align:right">Packets</th>
+          <th style="padding:7px 10px;font-family:var(--mono);font-size:10px;color:var(--muted);text-transform:uppercase;text-align:right">Bytes</th>
+        </tr></thead>
+        <tbody id="modal-tbody"></tbody>
+      </table>
+      <div id="modal-empty" style="display:none;text-align:center;padding:20px;font-family:var(--mono);font-size:11px;color:var(--muted)">No flows on this port.</div>
+    </div>
+    <div class="modal-foot">// click outside to close</div>
+  </div>
+</div>
+
+<script>
+const API  = 'http://localhost:8000/api';
+const INT  = 2000;
+const MAXP = 30;
+const HARD_TIMEOUT = 300; // config.SECURITY_RULE_TIMEOUT = 300s (hard = 600s, pakai 300 sebagai cooldown display)
+
+const VP  = new Set([5060,5061,5004]);
+const VIP = new Set([1935,554,8554]);
+const HP  = new Set([80,443,8080,8443,5201]);
+
+const ts = {t:[],v:[],vi:[],h:[]};
+let allRows = [];
+const blockedIPMap = {}; // ip → {blockedAt, type}
+const tadCount = {ic:0, sy:0, ps:0}; // akumulatif alert count, tidak pernah reset
+const tadSeen  = new Set();           // key "ip|type" yang sudah dihitung
+
+// ── Plotly base config ──────────────────────────────────────────────────────
+const base = {
+  plot_bgcolor:'rgba(0,0,0,0)', paper_bgcolor:'rgba(0,0,0,0)',
+  font:{family:"'IBM Plex Mono',monospace", color:'#8b949e', size:11},
+  margin:{t:8,b:36,l:46,r:10}
+};
+
+function initCharts() {
+  Plotly.newPlot('bar-chart',[{
+    x:['VoIP','Video','HTTP'], y:[0,0,0], type:'bar',
+    marker:{color:['#2ea043','#1f6feb','#e09000'], opacity:.9},
+    text:['0','0','0'], textposition:'outside', textfont:{size:10,color:'#374151'}
+  }],{
+    ...base,
+    yaxis:{title:'Mbps',gridcolor:'#e5e7eb',color:'#8b949e',rangemode:'tozero',tickfont:{size:10}},
+    xaxis:{color:'#8b949e',tickfont:{size:11,color:'#374151'}},
+    bargap:.4
+  },{responsive:true,displayModeBar:false});
+
+  Plotly.newPlot('line-chart',[
+    {x:[],y:[],name:'VoIP', type:'scatter',mode:'lines',line:{color:'#2ea043',width:2,shape:'spline'},fill:'tozeroy',fillcolor:'rgba(46,160,67,.07)'},
+    {x:[],y:[],name:'Video',type:'scatter',mode:'lines',line:{color:'#1f6feb',width:2,shape:'spline'},fill:'tozeroy',fillcolor:'rgba(31,111,235,.07)'},
+    {x:[],y:[],name:'HTTP', type:'scatter',mode:'lines',line:{color:'#e09000',width:2,shape:'spline'},fill:'tozeroy',fillcolor:'rgba(224,144,0,.07)'}
+  ],{
+    ...base,
+    xaxis:{showgrid:false,color:'#8b949e',tickfont:{size:9}},
+    yaxis:{gridcolor:'#e5e7eb',color:'#8b949e',rangemode:'tozero',title:'Mbps',tickfont:{size:9}},
+    legend:{x:0,y:1.08,orientation:'h',bgcolor:'rgba(0,0,0,0)',font:{size:10},bordercolor:'transparent'}
+  },{responsive:true,displayModeBar:false});
+}
+
+// ── Helpers ─────────────────────────────────────────────────────────────────
+function getM(d) {
+  const ms = d.qos?.stats?.meter_stats || {};
+  let id = null, mx = 0;
+  for (const [k,m] of Object.entries(ms)) {
+    const s = (m[1]?.packet_in_count||0)+(m[2]?.packet_in_count||0)+(m[3]?.packet_in_count||0);
+    if (s > mx) { mx = s; id = k; }
+  }
+  if (!id && Object.keys(ms).length) id = Object.keys(ms)[0];
+  return ms[id] || {};
+}
+
+function clsOf(port) {
+  const p = parseInt(port);
+  if (VP.has(p))  return ['VoIP','cls-voip'];
+  if (VIP.has(p)) return ['Video','cls-video'];
+  if (HP.has(p))  return ['HTTP','cls-http'];
+  return ['—','cls-x'];
+}
+
+function fmtTime(ts) {
+  if (!ts) return '—';
+  const d = new Date(typeof ts === 'number' && ts < 1e12 ? ts*1000 : ts);
+  return isNaN(d) ? '—' : d.toLocaleTimeString('id-ID');
+}
+
+function fmtRemaining(sec) {
+  if (sec <= 0) return 'Expired';
+  const m = Math.floor(sec/60), s = Math.round(sec%60);
+  return m > 0 ? `${m}m ${s}s` : `${s}s`;
+}
+
+// ── Blocked IP panel ─────────────────────────────────────────────────────────
+function scheduleAutoUnblock(ip) {
+  const info = blockedIPMap[ip];
+  if (!info || info._autoTimer) return; // sudah ada timer, skip
+  const remaining = Math.max(HARD_TIMEOUT - (Date.now()/1000 - info.blockedAt), 0);
+  info._autoTimer = setTimeout(async () => {
+    console.log(`[AUTO-UNBLOCK] ${ip} — timeout ${HARD_TIMEOUT}s tercapai, memblokir otomatis...`);
+    try {
+      const r = await fetch(`${API.replace('/api','')}/security/unblock`, {
+        method: 'POST',
+        headers: {'Content-Type': 'application/json'},
+        body: JSON.stringify({src_ip: ip})
+      });
+      if (r.ok) {
+        console.log(`[AUTO-UNBLOCK] ${ip} berhasil di-unblock.`);
+        delete blockedIPMap[ip];
+        renderBlockedIPs(Object.keys(blockedIPMap));
+      } else {
+        console.warn(`[AUTO-UNBLOCK] ${ip} gagal: HTTP ${r.status}`);
+        if (blockedIPMap[ip]) delete blockedIPMap[ip]._autoTimer;
+      }
+    } catch(e) {
+      console.warn(`[AUTO-UNBLOCK] ${ip} error:`, e);
+      if (blockedIPMap[ip]) delete blockedIPMap[ip]._autoTimer;
+    }
+  }, remaining * 1000);
+}
+
+function renderBlockedIPs(list) {
+  const now = Date.now() / 1000;
+  // sync map — preserve types Set jika sudah ada
+  list.forEach(ip => {
+    if (!blockedIPMap[ip]) blockedIPMap[ip] = {blockedAt:now, type:'—', types: new Set()};
+    if (!blockedIPMap[ip].types) blockedIPMap[ip].types = new Set();
+  });
+  Object.keys(blockedIPMap).forEach(ip => {
+    if (!list.includes(ip)) {
+      if (blockedIPMap[ip]?._autoTimer) clearTimeout(blockedIPMap[ip]._autoTimer);
+      delete blockedIPMap[ip];
+    }
+  });
+
+  // jadwalkan auto-unblock untuk setiap IP yang baru masuk
+  Object.keys(blockedIPMap).forEach(ip => scheduleAutoUnblock(ip));
+
+  const ips = Object.keys(blockedIPMap);
+  const badge = document.getElementById('blk-badge');
+  badge.textContent = ips.length + ' blocked';
+  badge.className = ips.length ? 'tag tag-red' : 'tag tag-gray';
+
+  const wrap = document.getElementById('blocked-ip-list');
+  if (!ips.length) {
+    wrap.innerHTML = '<div style="padding:20px;text-align:center;font-family:var(--mono);font-size:11px;color:var(--muted)">Tidak ada IP yang diblokir.</div>';
+    return;
+  }
+
+  const typeMap = {
+    'ICMP_FLOOD':['ICMP','blk-icmp'],
+    'SYN_FLOOD': ['SYN','blk-syn'],
+    'PORT_SCAN': ['SCAN','blk-scan'],
+    'UDP_FLOOD': ['UDP','blk-icmp']
+  };
+
+  const header = `<table class="blk-table">
+    <thead><tr>
+      <th>IP Address</th>
+      <th>Attack Type</th>
+      <th>Blocked</th>
+      <th>Hard Timeout</th>
+      <th class="r">Action</th>
+    </tr></thead>
+    <tbody>`;
+
+  const rows = ips.map(ip => {
+    const info = blockedIPMap[ip];
+    const elapsed   = now - info.blockedAt;
+    const remaining = Math.max(HARD_TIMEOUT - elapsed, 0);
+    const pct       = (remaining / HARD_TIMEOUT * 100).toFixed(1);
+    const barColor  = remaining > 200 ? '#da3633' : remaining > 60 ? '#d29922' : '#3fb950';
+    const remCls    = remaining <= 0 ? 'cd-expired' : 'cd-active';
+    const agoStr    = elapsed < 60 ? `${Math.round(elapsed)}s ago` : `${Math.round(elapsed/60)}m ago`;
+
+    // Tampilkan SEMUA attack types untuk IP ini sebagai badge terpisah
+    const types = info.types && info.types.size > 0 ? [...info.types] : (info.type && info.type !== '—' ? [info.type] : ['—']);
+    const typeBadges = types.map(t => {
+      const [lbl, cls] = typeMap[t] || ['UNK','blk-unk'];
+      return `<span class="blk-type-badge ${cls}" style="margin-right:3px">${lbl}</span>`;
+    }).join('');
+
+    return `<tr>
+      <td class="blk-ip-cell">${ip}</td>
+      <td>${typeBadges}</td>
+      <td style="font-family:var(--mono);font-size:11px;color:var(--muted)">${agoStr}</td>
+      <td class="cd-wrap">
+        <div class="${remCls} cd-text">${fmtRemaining(remaining)}</div>
+        <div class="cd-bar-track"><div class="cd-bar-fill" style="width:${pct}%;background:${barColor}"></div></div>
+      </td>
+      <td class="r">
+        <button class="btn-unblock-inline" data-ip="${ip}">Unblock</button>
+      </td>
+    </tr>`;
+  }).join('');
+
+  wrap.innerHTML = header + rows + '</tbody></table>';
+
+  wrap.querySelectorAll('.btn-unblock-inline').forEach(btn => {
+    btn.addEventListener('click', () => doUnblock(btn, btn.dataset.ip));
+  });
+}
+
+async function doUnblock(btn, ip) {
+  btn.disabled = true;
+  btn.classList.add('btn-unblocking');
+  btn.textContent = '...';
+  try {
+    const base = API.replace('/api','');
+    const r = await fetch(`${base}/security/unblock`, {
+      method:'POST',
+      headers:{'Content-Type':'application/json'},
+      body: JSON.stringify({src_ip: ip})
+    });
+    if (r.ok) {
+      if (blockedIPMap[ip]?._autoTimer) clearTimeout(blockedIPMap[ip]._autoTimer);
+      delete blockedIPMap[ip];
+      renderBlockedIPs(Object.keys(blockedIPMap));
+    } else {
+      btn.textContent = 'Error';
+      setTimeout(() => { btn.disabled=false; btn.classList.remove('btn-unblocking'); btn.textContent='Unblock'; }, 2000);
+    }
+  } catch(e) {
+    btn.textContent = 'Error';
+    setTimeout(() => { btn.disabled=false; btn.classList.remove('btn-unblocking'); btn.textContent='Unblock'; }, 2000);
+  }
+}
+
+// ── Mitigation log ───────────────────────────────────────────────────────────
+function renderMitigationLog(ev, blockedIPs, totalMitigated) {
+  const logWrap = document.getElementById('mitigation-log');
+  const logBadge = document.getElementById('log-badge');
+  const count = totalMitigated || ev.length || 0;
+  logBadge.textContent = count + ' events';
+  logBadge.className = count > 0 ? 'tag tag-red' : 'tag tag-gray';
+
+  if (!ev.length && !blockedIPs.length) {
+    logWrap.innerHTML = '<div style="padding:20px;text-align:center;font-family:var(--mono);font-size:11px;color:var(--muted)">Belum ada event mitigasi.</div>';
+    return;
+  }
+
+  const typeMap = {
+    'ICMP_FLOOD':['ICMP','log-icmp'],
+    'SYN_FLOOD': ['SYN','log-syn'],
+    'PORT_SCAN': ['SCAN','log-scan'],
+    'UDP_FLOOD': ['UDP','log-syn']
+  };
+
+  let entries = ev.map(e => {
+    const [lbl, cls] = typeMap[e.type] || ['UNK','log-blk'];
+    return {ts: fmtTime(e.timestamp), lbl, cls, ip: e.src_ip||'—', msg: (e.type||'').replace(/_/g,' ')};
+  });
+
+  if (!entries.length) {
+    blockedIPs.slice(0,10).forEach(ip => {
+      entries.push({ts:'—', lbl:'BLK', cls:'log-blk', ip, msg:'IP Diblokir'});
+    });
+  }
+
+  logWrap.innerHTML = entries.slice(-20).reverse().map(e =>
+    `<div class="log-entry">
+      <div class="log-time">${e.ts}</div>
+      <div class="log-badge ${e.cls}">${e.lbl}</div>
+      <div class="log-msg"><span class="log-ip">${e.ip}</span> — ${e.msg} terdeteksi &amp; dimitigasi</div>
+    </div>`
+  ).join('');
+}
+
+// ── Main tick ────────────────────────────────────────────────────────────────
+async function tick() {
+  try {
+    const r = await fetch(`${API}/dashboard/overview`);
+    if (!r.ok) throw new Error(r.status);
+    const d = await r.json();
+
+    document.getElementById('status-pill').className = 'pill pill-green';
+    document.getElementById('status-pill').innerHTML = '<div class="dot"></div>Online';
+
+    // stat cards
+    const sw = (d.datapaths||[]).length;
+    document.getElementById('s-sw').textContent = sw;
+    document.getElementById('s-bw').textContent = (d.qos?.detected_bandwidth_mbps||0).toFixed(1);
+    document.getElementById('s-bl').textContent = d.security?.stats?.blocked_ips?.length || 0;
+    if ((d.datapaths||[])[0]) document.getElementById('dpid-val').textContent = d.datapaths[0];
+
+    // WFQ allocation
+    const m = getM(d), a = d.qos?.allocations || {};
+    let v  = parseFloat(m[1]?.bitrate_mbps||0);
+    let vi = parseFloat(m[2]?.bitrate_mbps||0);
+    let h  = parseFloat(m[3]?.bitrate_mbps||0);
+    if (v===0)  v  = parseFloat(a.VoIP||0);
+    if (vi===0) vi = parseFloat(a.Video||0);
+    if (h===0)  h  = parseFloat(a.HTTP||0);
+    const tot = Math.max(v+vi+h, .01);
+
+    Plotly.update('bar-chart',{y:[[v,vi,h]],text:[[v.toFixed(1),vi.toFixed(1),h.toFixed(1)]]});
+    document.getElementById('wv-val').textContent  = v.toFixed(2)+' Mbps';
+    document.getElementById('wvi-val').textContent = vi.toFixed(2)+' Mbps';
+    document.getElementById('wh-val').textContent  = h.toFixed(2)+' Mbps';
+    document.getElementById('wq-v').style.width  = Math.min(v/tot*100,100)+'%';
+    document.getElementById('wq-vi').style.width = Math.min(vi/tot*100,100)+'%';
+    document.getElementById('wq-h').style.width  = Math.min(h/tot*100,100)+'%';
+
+    const now = new Date().toLocaleTimeString('id-ID');
+    ts.t.push(now); ts.v.push(v); ts.vi.push(vi); ts.h.push(h);
+    if (ts.t.length > MAXP) { ts.t.shift(); ts.v.shift(); ts.vi.shift(); ts.h.shift(); }
+    Plotly.update('line-chart',{x:[ts.t,ts.t,ts.t],y:[ts.v,ts.vi,ts.h]});
+
+    // meters
+    [1,2,3].forEach(i => {
+      const x = m[i] || {};
+      const pkts  = x.packet_in_count || 0;
+      const bytes = x.byte_in_count   || 0;
+      const dur   = Math.max(x.duration_sec||1, 1);
+      document.getElementById(`m${i}-sub`).textContent   = `${pkts.toLocaleString()} pkts · ${(bytes*8/dur/1000).toFixed(1)} kbps`;
+      document.getElementById(`m${i}-mbps`).textContent  = (x.bitrate_mbps||0).toFixed(2)+' Mbps';
+      document.getElementById(`m${i}-flows`).textContent = (x.flow_count||0)+' flows';
+    });
+
+    // DBA adjustments
+    const pm = d.qos?.metrics || {};
+    document.getElementById('dba-adj').textContent = pm.total_adjustments || 0;
+
+    // TAD ─────────────────────────────────────────────────────────────────────
+    const sec = d.security?.stats || {};
+    const ev  = sec.attack_events || [];
+
+    // Bangun map: src_ip → type dari EVENT TERBARU per IP
+    // (bukan akumulasi semua history — hindari SYN lama ikut classify PORT_SCAN baru)
+    const latestTypePerIP = {}; // {ip: type}  ← hanya ambil event paling baru
+    ev.forEach(e => {
+      const ip = e.src_ip || e.ip;
+      if (!ip || !e.type) return;
+      // forEach menjamin urutan, entry terakhir = event terbaru
+      latestTypePerIP[ip] = e.type;
+    });
+
+    // ── Alert count: per-IP, akumulatif, hitung berdasarkan type terbaru ──
+    // Jika IP yang sama muncul ulang dengan type baru, type BARU yang dihitung
+    Object.entries(latestTypePerIP).forEach(([ip, type]) => {
+      const key = ip + '|' + type;
+      if (tadSeen.has(key)) return;
+      // Cek apakah IP ini pernah dihitung dengan type lain — hapus key lama dulu
+      // agar tidak double-count jika IP berganti klasifikasi
+      ['ICMP_FLOOD','SYN_FLOOD','PORT_SCAN','UDP_FLOOD'].forEach(t => {
+        if (t !== type) tadSeen.delete(ip + '|' + t);
+      });
+      tadSeen.add(key);
+      if (type === 'ICMP_FLOOD') tadCount.ic++;
+      if (type === 'SYN_FLOOD')  tadCount.sy++;
+      if (type === 'PORT_SCAN')  tadCount.ps++;
+      if (type === 'UDP_FLOOD')  tadCount.ic++;
+    });
+    document.getElementById('icmp-n').textContent = tadCount.ic;
+    document.getElementById('syn-n').textContent  = tadCount.sy;
+    document.getElementById('scan-n').textContent = tadCount.ps;
+
+    // ── Enrich blockedIPMap dengan type TERBARU per IP ──
+    const blockedIPs = sec.blocked_ips || [];
+    blockedIPs.forEach(ip => {
+      if (!blockedIPMap[ip]) blockedIPMap[ip] = {blockedAt: Date.now()/1000, types: new Set()};
+      if (!blockedIPMap[ip].types) blockedIPMap[ip].types = new Set();
+      // Gunakan type terbaru saja — bukan semua history
+      const latest = latestTypePerIP[ip];
+      if (latest) {
+        blockedIPMap[ip].types.clear(); // reset agar tidak campur type lama
+        blockedIPMap[ip].types.add(latest);
+        blockedIPMap[ip].type = latest;
+      }
+    });
+
+    // ── Bar & rate: ambil dari type TERBARU IP yang sedang diblokir ──
+    const blockedActiveTypes = new Set(
+      blockedIPs.map(ip => latestTypePerIP[ip]).filter(Boolean)
+    );
+    const icmpActive = blockedIPs.length > 0 && (blockedActiveTypes.has('ICMP_FLOOD') || blockedActiveTypes.has('UDP_FLOOD'));
+    const synActive  = blockedIPs.length > 0 && blockedActiveTypes.has('SYN_FLOOD');
+    const scanActive = blockedIPs.length > 0 && blockedActiveTypes.has('PORT_SCAN');
+
+    const icmpRate  = icmpActive ? (sec.icmp_rate || sec.icmp_pps || 0) : 0;
+    const synRate   = synActive  ? (sec.syn_rate  || sec.syn_pps  || 0) : 0;
+    const scanPorts = scanActive ? (sec.scan_unique_ports || 0)          : 0;
+
+    document.getElementById('icmp-rate').textContent = icmpActive ? (icmpRate>0 ? icmpRate.toFixed(0)+' pkt/s' : '> threshold') : '0 pkt/s';
+    document.getElementById('syn-rate').textContent  = synActive  ? (synRate>0  ? synRate.toFixed(0)+' SYN/s'  : '> threshold') : '0 SYN/s';
+    document.getElementById('scan-rate').textContent = scanActive ? (scanPorts>0 ? scanPorts+' ports'          : '> threshold') : '0 ports';
+
+    const setBar = (id, val, max, active) => {
+      const el = document.getElementById(id);
+      if (!active) {
+        el.style.width = '0%';
+        el.style.background = 'transparent';
+        return;
+      }
+      const pct = Math.min(val/max*100, 100);
+      el.style.width = pct + '%';
+      el.style.background = pct > 80 ? '#da3633' : '#d29922';
+    };
+    setBar('icmp-bar', icmpActive ? (icmpRate>0?icmpRate:110) : 0, 100, icmpActive);
+    setBar('syn-bar',  synActive  ? (synRate>0 ?synRate : 55) : 0,  50, synActive);
+    setBar('scan-bar', scanActive ? (scanPorts>0?scanPorts:11): 0,  10, scanActive);
+
+    document.getElementById('sec-bl').textContent = blockedIPs.length;
+    document.getElementById('sec-mt').textContent = sec.total_attacks_mitigated || 0;
+    const setSt = (id,bad) => { const el=document.getElementById(id); el.textContent=bad?'⚠ ALERT':'Normal'; el.className=bad?'st-bad':'st-ok'; };
+    setSt('icmp-st',icmpActive); setSt('syn-st',synActive); setSt('scan-st',scanActive);
+
+    renderBlockedIPs(blockedIPs);
+    renderMitigationLog(ev, blockedIPs, sec.total_attacks_mitigated||0);
+
+    // flow table — deduplikasi per port, akumulasi packets+bytes
+    const fs = d.qos?.stats?.flow_stats || {};
+    const portMap = {}; // {port: {cls, clsC, pkts, bytes}}
+    Object.values(fs).forEach(flows => {
+      Object.entries(flows).forEach(([key, data]) => {
+        const tok = key.match(/(\d+)/);
+        if (!tok) return;
+        const port = tok[1];
+        const [cls, clsC] = clsOf(port);
+        if (!portMap[port]) {
+          portMap[port] = { cls, clsC, pkts: 0, bytes: 0 };
+        }
+        portMap[port].pkts  += data.packet_count || 0;
+        portMap[port].bytes += data.byte_count   || 0;
+      });
+    });
+
+    // Fallback ke port_stats jika flow_stats kosong
+    if (Object.keys(portMap).length === 0 && d.port_stats) {
+      Object.entries(d.port_stats).forEach(([dpid, ports]) => {
+        if (!Array.isArray(ports)) return;
+        ports.forEach(p => {
+          if (!p || p.port_no === 4294967294) return;
+          const rxPkt = p.rx_packets || 0, txPkt = p.tx_packets || 0;
+          if (rxPkt === 0 && txPkt === 0) return;
+          const key = `ovs-${p.port_no}`;
+          portMap[key] = {
+            cls: `Port ${p.port_no}`, clsC: 'cls-h',
+            pkts : rxPkt + txPkt,
+            bytes: (p.rx_bytes||0) + (p.tx_bytes||0),
+            isPort: true
+          };
+        });
+      });
+    }
+
+    const rows = Object.entries(portMap).map(([port, v]) => ({ port, ...v }));
+    allRows = rows;
+    document.getElementById('flow-badge').textContent = rows.length + ' entries';
+    const tbody = document.getElementById('flow-tbody');
+    if (!rows.length) {
+      tbody.innerHTML = `<tr><td colspan="4" style="text-align:center;padding:20px;color:var(--muted);font-family:var(--mono);font-size:11px">No active flows</td></tr>`;
+    } else {
+      rows.sort((a, b) => b.pkts - a.pkts);
+      tbody.innerHTML = rows.slice(0, 20).map(r => {
+        const portDisp = r.isPort ? '—' : r.port;
+        return `<tr onclick="openM('${r.port}','${r.cls}','${r.clsC}')">
+          <td class="c-accent">${portDisp}</td>
+          <td><span class="cls ${r.clsC}">${r.cls}</span></td>
+          <td class="r">${r.pkts.toLocaleString()}</td>
+          <td class="r">${(r.bytes/1024).toFixed(1)} KB</td>
+        </tr>`;
+      }).join('');
+    }
+
+    document.getElementById('last-update').textContent = new Date().toLocaleTimeString('id-ID');
+
+  } catch(e) {
+    document.getElementById('status-pill').className = 'pill pill-red';
+    document.getElementById('status-pill').innerHTML = '<div class="dot"></div>Offline';
+    document.getElementById('last-update').textContent = 'Error: '+e.message;
+  }
+}
+
+// ── Flow detail modal ────────────────────────────────────────────────────────
+function openM(port, cls, clsC) {
+  const matched = allRows.filter(r => r.port === port);
+  document.getElementById('modal-ttl').innerHTML = `Port <span style="color:#d29922">${port}</span> &nbsp;<span class="cls ${clsC}">${cls}</span>`;
+  document.getElementById('modal-sub').textContent = matched.length + ' active connections';
+  const tb = document.getElementById('modal-tbody');
+  const em = document.getElementById('modal-empty');
+  if (!matched.length) { tb.innerHTML=''; em.style.display='block'; }
+  else {
+    em.style.display = 'none';
+    tb.innerHTML = matched.map((r,i) => `
+      <tr style="border-bottom:1px solid var(--border)">
+        <td style="padding:8px 10px;font-family:var(--mono);font-size:10px;color:var(--muted)">${i+1}</td>
+        <td style="padding:8px 10px;font-family:var(--mono);font-size:11px;text-align:right">${r.pkts.toLocaleString()}</td>
+        <td style="padding:8px 10px;font-family:var(--mono);font-size:11px;text-align:right">${(r.bytes/1024).toFixed(1)} KB</td>
+      </tr>`).join('');
+  }
+  document.getElementById('modal').style.display = 'block';
+}
+
+initCharts();
+tick();
+setInterval(tick, INT);
+</script>
+</body>
+</html>
